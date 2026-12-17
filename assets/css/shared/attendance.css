@@ -1,0 +1,806 @@
+/* =========================================================
+   RAM-YUM WMS
+   SHARED ATTENDANCE
+========================================================= */
+
+.attendance-page {
+    width: 100%;
+}
+
+
+/* =========================================================
+   PAGE HEADER
+========================================================= */
+
+.attendance-page-header {
+
+    width: 100%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
+
+    margin-bottom: 18px;
+
+}
+
+
+.attendance-page-title h1 {
+
+    margin: 6px 0;
+
+    font-size: 28px;
+
+    font-weight: 900;
+
+    color: var(--text, #202020);
+
+}
+
+
+.attendance-page-title p {
+
+    margin: 0;
+
+    font-size: 14px;
+
+    color: var(--muted, #666);
+
+}
+
+
+/* =========================================================
+   WEEK CONTROL
+========================================================= */
+
+.attendance-week-control {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    flex-shrink: 0;
+
+}
+
+
+.attendance-week-control button {
+
+    width: 38px;
+
+    height: 38px;
+
+    border: 1px solid
+        var(--border, #ddd);
+
+    border-radius: 10px;
+
+    background:
+        var(--surface, #fff);
+
+    color:
+        var(--text, #202020);
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    transition: .2s ease;
+
+}
+
+
+.attendance-week-control button:hover {
+
+    color:
+        var(--ram-gold, #d8a928);
+
+    border-color:
+        var(--ram-gold, #d8a928);
+
+    transform:
+        translateY(-1px);
+
+}
+
+
+#attendanceWeek {
+
+    min-width: 160px;
+
+    text-align: center;
+
+    font-size: 13px;
+
+    font-weight: 900;
+
+    color:
+        var(--text, #202020);
+
+}
+
+
+/* =========================================================
+   SEARCH TOOLBAR
+========================================================= */
+
+.attendance-toolbar {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 14px;
+
+    margin-bottom: 16px;
+
+}
+
+
+.attendance-search {
+
+    width: min(
+        360px,
+        100%
+    );
+
+    height: 40px;
+
+    position: relative;
+
+}
+
+
+.attendance-search i {
+
+    position: absolute;
+
+    left: 13px;
+
+    top: 50%;
+
+    transform:
+        translateY(-50%);
+
+    color:
+        var(--muted, #777);
+
+    pointer-events: none;
+
+}
+
+
+.attendance-search input {
+
+    width: 100%;
+
+    height: 40px;
+
+    box-sizing: border-box;
+
+    padding:
+        0 14px 0 38px;
+
+    border:
+        1px solid
+        var(--border, #ddd);
+
+    border-radius: 10px;
+
+    background:
+        var(--surface, #fff);
+
+    color:
+        var(--text, #202020);
+
+    outline: none;
+
+}
+
+
+.attendance-search input:focus {
+
+    border-color:
+        var(--ram-gold, #d8a928);
+
+}
+
+
+/* =========================================================
+   ADMIN BRANCH FILTER
+========================================================= */
+
+.attendance-branch-filter-wrap {
+
+    position: relative;
+
+}
+
+
+.attendance-branch-filter-button {
+
+    width: 30px;
+
+    height: 30px;
+
+    margin-left: 6px;
+
+    border:
+        1px solid
+        var(--border, #ddd);
+
+    border-radius: 8px;
+
+    background: transparent;
+
+    color:
+        var(--muted, #666);
+
+    cursor: pointer;
+
+}
+
+
+.attendance-branch-filter-button:hover {
+
+    color:
+        var(--ram-gold, #d8a928);
+
+    border-color:
+        var(--ram-gold, #d8a928);
+
+}
+
+
+.attendance-branch-filter-menu {
+
+    position: absolute;
+
+    top:
+        calc(100% + 8px);
+
+    right: 0;
+
+    z-index: 50;
+
+    min-width: 190px;
+
+    padding: 10px;
+
+    border:
+        1px solid
+        var(--border, #ddd);
+
+    border-radius: 12px;
+
+    background:
+        var(--surface, #fff);
+
+    box-shadow:
+        0 12px 30px
+        rgba(0,0,0,.12);
+
+    display: none;
+
+}
+
+
+.attendance-branch-filter-menu.is-open {
+
+    display: block;
+
+}
+
+
+.attendance-branch-filter-menu select {
+
+    width: 100%;
+
+    height: 36px;
+
+    padding: 0 9px;
+
+    border:
+        1px solid
+        var(--border, #ddd);
+
+    border-radius: 8px;
+
+    background:
+        var(--surface, #fff);
+
+    color:
+        var(--text, #202020);
+
+}
+
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.attendance-table-container {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+}
+
+
+.attendance-table {
+
+    width: 100%;
+
+    min-width: 1100px;
+
+    border-collapse:
+        collapse;
+
+}
+
+
+.attendance-table th {
+
+    position: relative;
+
+    padding: 13px 14px;
+
+    background:
+        var(--background, #f7f7f7);
+
+    color:
+        var(--muted, #666);
+
+    text-align: left;
+
+    font-size: 11px;
+
+    font-weight: 900;
+
+    white-space: nowrap;
+
+    text-transform:
+        uppercase;
+
+}
+
+
+.attendance-table td {
+
+    padding: 13px 14px;
+
+    border-bottom:
+        1px solid
+        var(--border, #e5e5e5);
+
+    color:
+        var(--text, #202020);
+
+    font-size: 13px;
+
+    white-space: nowrap;
+
+}
+
+
+.attendance-table tbody tr:hover {
+
+    background:
+        rgba(216,169,40,.05);
+
+}
+
+
+.attendance-empty-row {
+
+    text-align: center !important;
+
+    padding: 35px !important;
+
+    color:
+        var(--muted, #777) !important;
+
+}
+
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+.attendance-status {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    padding: 5px 9px;
+
+    border-radius: 999px;
+
+    font-size: 11px;
+
+    font-weight: 900;
+
+}
+
+
+.attendance-status.present {
+
+    background:
+        rgba(34,197,94,.12);
+
+    color:
+        #15803d;
+
+}
+
+
+.attendance-status.late {
+
+    background:
+        rgba(245,158,11,.14);
+
+    color:
+        #b45309;
+
+}
+
+
+.attendance-status.absent {
+
+    background:
+        rgba(239,68,68,.10);
+
+    color:
+        #b91c1c;
+
+}
+
+
+.attendance-status.leave {
+
+    background:
+        rgba(59,130,246,.12);
+
+    color:
+        #1d4ed8;
+
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .attendance-page-header,
+    .attendance-toolbar {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+    }
+
+
+    .attendance-week-control {
+
+        justify-content:
+            flex-end;
+
+    }
+
+
+    .attendance-search {
+
+        width: 100%;
+
+    }
+
+}
+
+/* =========================================================
+   ADMIN ATTENDANCE PRINT BUTTON
+========================================================= */
+
+.attendance-week-control .attendance-print-button {
+    width: auto;
+    min-width: 92px;
+    height: 38px;
+    padding: 0 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    border: 1px solid var(--ram-gold, #d8a928);
+    border-radius: 10px;
+    background: var(--ram-gold, #d8a928);
+    color: #202020;
+
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        transform .2s ease,
+        opacity .2s ease;
+}
+
+.attendance-week-control
+.attendance-print-button:hover:not(:disabled) {
+    background: #e6bd4b;
+    border-color: #e6bd4b;
+    color: #202020;
+    transform: translateY(-1px);
+}
+
+.attendance-week-control
+.attendance-print-button:disabled {
+    cursor: not-allowed;
+    opacity: .55;
+    transform: none;
+}
+
+@media (max-width: 900px) {
+    .attendance-week-control {
+        flex-wrap: wrap;
+    }
+
+    .attendance-week-control .attendance-print-button {
+        order: -1;
+    }
+}
+
+/* =========================================
+   ADMIN ATTENDANCE — PRINT BUTTON
+========================================= */
+
+.attendance-week-control .attendance-print-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-width: 100px;
+    height: 42px;
+    padding: 0 16px;
+
+    background: linear-gradient(135deg, #a90020, #d20a2e);
+    color: #ffffff;
+
+    border: 1px solid #a90020;
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+
+    cursor: pointer;
+    white-space: nowrap;
+
+    box-shadow: 0 4px 10px rgba(169, 0, 32, 0.18);
+
+    transition:
+        background 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.attendance-week-control .attendance-print-button i {
+    font-size: 15px;
+    line-height: 1;
+}
+
+.attendance-week-control .attendance-print-button:hover:not(:disabled) {
+    background: linear-gradient(135deg, #850018, #b50027);
+    box-shadow: 0 6px 14px rgba(169, 0, 32, 0.25);
+    transform: translateY(-1px);
+}
+
+.attendance-week-control .attendance-print-button:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: 0 2px 5px rgba(169, 0, 32, 0.18);
+}
+
+.attendance-week-control .attendance-print-button:focus-visible {
+    outline: 3px solid rgba(210, 10, 46, 0.25);
+    outline-offset: 3px;
+}
+
+.attendance-week-control .attendance-print-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Keep the print button and weekly navigation aligned */
+.attendance-week-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+@media (max-width: 768px) {
+    .attendance-week-control {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .attendance-week-control .attendance-print-button {
+        min-width: 90px;
+        height: 38px;
+        padding: 0 12px;
+    }
+}
+
+
+/* =========================================
+   RAM-YUM WMS — ADMIN ATTENDANCE PRINT
+   Corrected selector for actual HTML placement
+========================================= */
+
+.attendance-page .attendance-print-button {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+
+    width: auto !important;
+    min-width: 100px !important;
+    height: 42px !important;
+    padding: 0 16px !important;
+    margin: 0 !important;
+
+    background: linear-gradient(135deg, #a90020, #d20a2e) !important;
+    color: #ffffff !important;
+
+    border: 1px solid #a90020 !important;
+    border-radius: 10px !important;
+
+    font-family: inherit !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+
+    box-shadow: 0 4px 10px rgba(169, 0, 32, 0.18) !important;
+    cursor: pointer !important;
+
+    transition:
+        background 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease !important;
+}
+
+.attendance-page .attendance-print-button i {
+    display: inline-block !important;
+    color: #ffffff !important;
+    font-size: 15px !important;
+    line-height: 1 !important;
+}
+
+.attendance-page .attendance-print-button span {
+    color: #ffffff !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+}
+
+.attendance-page .attendance-print-button:hover:not(:disabled) {
+    background: linear-gradient(135deg, #850018, #b50027) !important;
+    border-color: #850018 !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 14px rgba(169, 0, 32, 0.25) !important;
+    transform: translateY(-1px) !important;
+}
+
+.attendance-page .attendance-print-button:active:not(:disabled) {
+    transform: translateY(0) !important;
+}
+
+.attendance-page .attendance-print-button:focus-visible {
+    outline: 3px solid rgba(210, 10, 46, 0.25) !important;
+    outline-offset: 3px !important;
+}
+
+.attendance-page .attendance-print-button:disabled {
+    opacity: 0.55 !important;
+    cursor: not-allowed !important;
+    box-shadow: none !important;
+}
+
+@media (max-width: 768px) {
+    .attendance-page .attendance-print-button {
+        min-width: 90px !important;
+        height: 38px !important;
+        padding: 0 12px !important;
+    }
+}
+
+/* Bring Print button closer to weekly navigation */
+.attendance-page .attendance-week-control {
+    gap: 6px !important;
+}
+
+.attendance-page .attendance-print-button {
+    margin-right: 0 !important;
+    min-width: 90px !important;
+}
+
+/* Keep the navigation buttons compact */
+.attendance-page .attendance-week-control button:not(.attendance-print-button) {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+/* Move Print beside the weekly navigation */
+.attendance-page-header {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto auto !important;
+    align-items: center !important;
+    column-gap: 12px !important;
+}
+
+.attendance-page-header > .attendance-page-title {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+}
+
+.attendance-page-header > .attendance-print-button {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+}
+
+.attendance-page-header > .attendance-week-control {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    gap: 8px !important;
+}
+
+/* Responsive layout */
+@media (max-width: 900px) {
+    .attendance-page-header {
+        grid-template-columns: minmax(0, 1fr) auto !important;
+        row-gap: 12px !important;
+    }
+
+    .attendance-page-header > .attendance-page-title {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+
+    .attendance-page-header > .attendance-print-button {
+        grid-column: 1;
+        grid-row: 2;
+        justify-self: start;
+    }
+
+    .attendance-page-header > .attendance-week-control {
+        grid-column: 2;
+        grid-row: 2;
+    }
+}

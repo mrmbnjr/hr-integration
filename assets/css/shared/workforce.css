@@ -1,0 +1,3081 @@
+/* =========================================================
+   RAM-YUM WMS
+   WORKFORCE INTELLIGENCE MODULE
+   Shared Admin + Manager
+   Clean Consolidated CSS
+========================================================= */
+
+
+/* =========================================================
+   ROOT / COLOR SYSTEM
+========================================================= */
+
+:root {
+    --wf-red: #9d1c1f;
+    --wf-red-dark: #741316;
+    --wf-red-light: #fff1f1;
+
+    --wf-gold: #c9a227;
+    --wf-gold-light: #fff8df;
+
+    --wf-green: #198754;
+    --wf-green-light: #eaf8ef;
+
+    --wf-blue: #2563eb;
+    --wf-blue-light: #eff6ff;
+
+    --wf-orange: #d97706;
+    --wf-orange-light: #fff7e6;
+
+    --wf-text: #1f2937;
+    --wf-text-secondary: #6b7280;
+    --wf-muted: #9ca3af;
+
+    --wf-border: #e5e7eb;
+    --wf-border-light: #edf0f3;
+
+    --wf-card: #ffffff;
+    --wf-page: #f7f7f8;
+
+    --wf-shadow:
+        0 8px 24px rgba(15, 23, 42, 0.07);
+
+    --wf-shadow-hover:
+        0 14px 32px rgba(15, 23, 42, 0.11);
+
+    --wf-radius: 16px;
+    --wf-radius-small: 10px;
+
+    --wf-transition:
+        all 0.2s ease;
+}
+
+
+/* =========================================================
+   PAGE CONTAINER
+   Shared Admin + Manager
+========================================================= */
+
+.workforce-page,
+.workforce-container {
+    width: 100%;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+
+/* Manager page wrapper */
+
+.main-content .workforce-page {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.workforce-header,
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+
+.workforce-title,
+.page-header > div:first-child {
+    min-width: 0;
+}
+
+
+.workforce-title h1,
+.page-header h1 {
+    margin: 0;
+    color: var(--wf-red);
+    font-size: 28px;
+    line-height: 1.2;
+    font-weight: 800;
+}
+
+
+.workforce-title p,
+.page-header p {
+    margin: 8px 0 0;
+    color: var(--wf-text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+.page-kicker {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--wf-red);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+}
+
+
+/* =========================================================
+   AI BRAND
+========================================================= */
+
+.ai-workforce-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    background: var(--wf-card);
+    border: 1px solid var(--wf-border);
+    border-radius: var(--wf-radius);
+    box-shadow: var(--wf-shadow);
+    flex-shrink: 0;
+}
+
+
+.ai-workforce-logo {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #ffffff;
+    background:
+        linear-gradient(
+            135deg,
+            var(--wf-red),
+            var(--wf-red-dark)
+        );
+    border-radius: 50%;
+    font-size: 20px;
+    box-shadow:
+        0 5px 14px rgba(157, 28, 31, 0.25);
+}
+
+
+.ai-workforce-brand h3 {
+    margin: 0;
+    color: var(--wf-red);
+    font-size: 15px;
+    font-weight: 800;
+}
+
+
+.ai-workforce-brand span {
+    display: block;
+    margin-top: 3px;
+    color: var(--wf-text-secondary);
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   TOOLBAR / FILTER
+   Shared Admin + Manager
+========================================================= */
+
+.workforce-toolbar,
+.workforce-filter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+
+    padding: 18px;
+    margin-bottom: 25px;
+
+    background: var(--wf-card);
+    border: 1px solid var(--wf-border);
+    border-radius: var(--wf-radius);
+    box-shadow: var(--wf-shadow);
+}
+
+
+.workforce-toolbar > *,
+.workforce-filter > * {
+    min-width: 0;
+}
+
+
+.workforce-period {
+    flex: 1;
+}
+
+
+.workforce-period label,
+.workforce-filter label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--wf-text-secondary);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+
+.workforce-date-range {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: nowrap;
+}
+
+
+.workforce-date-range input,
+.workforce-filter input,
+.workforce-filter select {
+    height: 40px;
+    min-width: 145px;
+    padding: 0 12px;
+
+    color: var(--wf-text);
+    background: #ffffff;
+
+    border: 1px solid var(--wf-border);
+    border-radius: 9px;
+
+    outline: none;
+
+    font-family: inherit;
+    font-size: 13px;
+
+    transition: var(--wf-transition);
+    box-sizing: border-box;
+}
+
+
+.workforce-filter select {
+    min-width: 180px;
+}
+
+
+.workforce-date-range input:focus,
+.workforce-filter input:focus,
+.workforce-filter select:focus {
+    border-color: var(--wf-red);
+    box-shadow:
+        0 0 0 3px rgba(157, 28, 31, 0.10);
+}
+
+
+.workforce-date-range > span {
+    color: var(--wf-text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   REFRESH / PRIMARY BUTTONS
+========================================================= */
+
+.workforce-refresh-btn,
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 40px;
+    padding: 0 17px;
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--wf-red),
+            var(--wf-red-dark)
+        );
+
+    border: 1px solid var(--wf-red-dark);
+    border-radius: 9px;
+
+    cursor: pointer;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+
+    box-shadow:
+        0 5px 12px rgba(157, 28, 31, 0.18);
+
+    transition: var(--wf-transition);
+}
+
+
+.workforce-refresh-btn:hover,
+.btn-primary:hover {
+    transform: translateY(-1px);
+
+    background:
+        linear-gradient(
+            135deg,
+            #b32428,
+            #83171a
+        );
+
+    box-shadow:
+        0 8px 18px rgba(157, 28, 31, 0.24);
+}
+
+
+.workforce-refresh-btn:active,
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+
+.workforce-refresh-btn:disabled,
+.btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* =========================================================
+   PERIOD NAVIGATION
+========================================================= */
+
+.workforce-period-btn {
+    width: 40px;
+    height: 40px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    color: var(--wf-red);
+    background: var(--wf-red-light);
+
+    border: 1px solid rgba(157, 28, 31, 0.18);
+    border-radius: 9px;
+
+    cursor: pointer;
+
+    transition: var(--wf-transition);
+}
+
+
+.workforce-period-btn:hover {
+    color: #ffffff;
+    background: var(--wf-red);
+    border-color: var(--wf-red);
+}
+
+
+.workforce-period-btn:active {
+    transform: scale(0.96);
+}
+
+
+.workforce-period-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+
+.workforce-period-label {
+    margin-top: 7px;
+    color: var(--wf-text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   WEEKLY NAVIGATION
+   Used by workforce-week-navigation.js
+========================================================= */
+
+.workforce-header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+.workforce-week-control {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+
+.workforce-week-control button {
+    width: 36px;
+    height: 36px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--wf-red),
+            var(--wf-red-dark)
+        );
+
+    border: 1px solid var(--wf-red-dark);
+    border-radius: 8px;
+
+    cursor: pointer;
+    transition: var(--wf-transition);
+}
+
+
+.workforce-week-control button:hover {
+    transform: translateY(-1px);
+
+    background:
+        linear-gradient(
+            135deg,
+            #b32428,
+            #83171a
+        );
+}
+
+
+#workforceWeekLabel {
+    min-width: 150px;
+    color: var(--wf-text);
+    font-size: 13px;
+    font-weight: 800;
+    text-align: center;
+}
+
+
+/* =========================================================
+   KPI GRID
+   Supports BOTH Admin + Manager
+========================================================= */
+
+.workforce-kpi-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 16px;
+
+    margin-bottom: 25px;
+
+    align-items: stretch;
+}
+
+
+/* =========================================================
+   KPI CARDS
+========================================================= */
+
+.workforce-kpi-card,
+.workforce-card {
+    position: relative;
+
+    min-width: 0;
+    min-height: 145px;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 20px;
+
+    box-sizing: border-box;
+
+    overflow: hidden;
+
+    color: var(--wf-text);
+    background: var(--wf-card);
+
+    border: 1px solid var(--wf-border);
+    border-radius: var(--wf-radius);
+
+    box-shadow: var(--wf-shadow);
+
+    transition: var(--wf-transition);
+}
+
+
+/* Glossy accent */
+
+.workforce-kpi-card::before,
+.workforce-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 3px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--wf-red),
+            var(--wf-gold),
+            var(--wf-red)
+        );
+}
+
+
+.workforce-kpi-card:hover,
+.workforce-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--wf-shadow-hover);
+}
+
+
+/* =========================================================
+   MANAGER KPI ICON
+========================================================= */
+
+.workforce-card-icon {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    color: var(--wf-red);
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--wf-red-light),
+            var(--wf-gold-light)
+        );
+
+    border: 1px solid rgba(157, 28, 31, 0.10);
+    border-radius: 12px;
+
+    font-size: 19px;
+}
+
+
+/* =========================================================
+   KPI CONTENT
+========================================================= */
+
+.workforce-kpi-card > div,
+.workforce-card > div:last-child {
+    min-width: 0;
+}
+
+
+.workforce-kpi-label,
+.workforce-card span {
+    display: block;
+
+    color: var(--wf-text-secondary);
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+.workforce-kpi-value,
+.workforce-card h2 {
+    margin: 5px 0 0;
+
+    color: var(--wf-red);
+
+    font-size: 27px;
+    line-height: 1.15;
+    font-weight: 900;
+}
+
+
+.workforce-kpi-description {
+    margin: 7px 0 0;
+
+    color: var(--wf-muted);
+
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+
+/* =========================================================
+   GENERAL SECTION CARDS
+========================================================= */
+
+.workforce-section,
+.workforce-table-section,
+.workforce-chart-card,
+.workforce-formula-panel,
+.workforce-ai-panel {
+    margin-bottom: 25px;
+
+    background: var(--wf-card);
+
+    border: 1px solid var(--wf-border);
+    border-radius: var(--wf-radius);
+
+    box-shadow: var(--wf-shadow);
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   SECTION HEADERS
+========================================================= */
+
+.workforce-section-header,
+.section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 18px 20px;
+
+    border-bottom: 1px solid var(--wf-border-light);
+}
+
+
+.workforce-section-header h2,
+.section-title h2 {
+    margin: 0;
+
+    color: var(--wf-red);
+
+    font-size: 17px;
+    line-height: 1.3;
+    font-weight: 850;
+}
+
+
+.workforce-section-header h2 i,
+.section-title h2 i {
+    margin-right: 7px;
+}
+
+
+.section-title p {
+    margin: 5px 0 0;
+
+    color: var(--wf-text-secondary);
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+.section-title > i,
+.chart-header > i {
+    color: var(--wf-gold);
+    font-size: 20px;
+}
+
+
+/* =========================================================
+   AI WORKFORCE PANEL
+   Manager
+========================================================= */
+
+.workforce-ai-panel {
+    overflow: hidden;
+}
+
+
+.workforce-ai-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 18px 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--wf-red),
+            var(--wf-red-dark)
+        );
+
+    color: #ffffff;
+}
+
+
+.workforce-ai-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+.workforce-ai-icon {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--wf-gold);
+    background: rgba(255, 255, 255, 0.12);
+
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 11px;
+
+    font-size: 18px;
+}
+
+
+.workforce-ai-title h2 {
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size: 17px;
+    font-weight: 850;
+}
+
+
+.workforce-ai-title p {
+    margin: 4px 0 0;
+
+    color: rgba(255, 255, 255, 0.78);
+
+    font-size: 12px;
+}
+
+
+.ai-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 7px 10px;
+
+    color: #ffffff;
+
+    background: rgba(255, 255, 255, 0.10);
+
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+
+.ai-status i {
+    color: #63d991;
+    font-size: 7px;
+}
+
+
+.workforce-ai-content {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 14px;
+
+    padding: 18px;
+}
+
+
+/* =========================================================
+   AI INSIGHT BOXES
+========================================================= */
+
+.ai-insight-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    min-width: 0;
+
+    padding: 16px;
+
+    background: #ffffff;
+
+    border: 1px solid var(--wf-border);
+    border-radius: 12px;
+
+    transition: var(--wf-transition);
+}
+
+
+.ai-insight-box:hover {
+    transform: translateY(-2px);
+
+    border-color:
+        rgba(157, 28, 31, 0.25);
+
+    box-shadow:
+        0 8px 18px rgba(15, 23, 42, 0.08);
+}
+
+
+.ai-insight-icon {
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    color: var(--wf-red);
+    background: var(--wf-red-light);
+
+    border-radius: 9px;
+
+    font-size: 15px;
+}
+
+
+.ai-insight-box h4 {
+    margin: 0 0 5px;
+
+    color: var(--wf-text);
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+
+.ai-insight-box p {
+    margin: 0;
+
+    color: var(--wf-text-secondary);
+
+    font-size: 11px;
+    line-height: 1.55;
+}
+
+
+/* =========================================================
+   ADMIN AI SIMPLE CARDS
+========================================================= */
+
+.workforce-ai-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 14px;
+
+    padding: 18px;
+}
+
+
+.workforce-ai-card,
+.admin-ai-card {
+    min-width: 0;
+
+    padding: 16px;
+
+    background: #ffffff;
+
+    border: 1px solid var(--wf-border);
+    border-radius: 12px;
+
+    transition: var(--wf-transition);
+}
+
+
+.workforce-ai-card:hover,
+.admin-ai-card:hover {
+    transform: translateY(-2px);
+
+    border-color:
+        rgba(157, 28, 31, 0.25);
+
+    box-shadow:
+        0 8px 18px rgba(15, 23, 42, 0.08);
+}
+
+
+.workforce-ai-card h3,
+.admin-ai-title {
+    margin: 0 0 7px;
+
+    color: var(--wf-red);
+
+    font-size: 13px;
+    font-weight: 850;
+}
+
+
+.workforce-ai-card p,
+.admin-ai-text {
+    margin: 0;
+
+    color: var(--wf-text-secondary);
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   CHART GRID
+========================================================= */
+
+.workforce-chart-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 18px;
+
+    margin-bottom: 25px;
+}
+
+
+.workforce-chart-card {
+    min-width: 0;
+
+    overflow: hidden;
+
+    margin-bottom: 0;
+}
+
+
+.workforce-chart-wide {
+    grid-column: span 2;
+}
+
+
+.chart-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 17px 20px;
+
+    border-bottom: 1px solid var(--wf-border-light);
+}
+
+
+.chart-header h3 {
+    margin: 0;
+
+    color: var(--wf-red);
+
+    font-size: 15px;
+    font-weight: 850;
+}
+
+
+.chart-header span {
+    display: block;
+
+    margin-top: 4px;
+
+    color: var(--wf-text-secondary);
+
+    font-size: 11px;
+}
+
+
+.chart-header i {
+    color: var(--wf-gold);
+    font-size: 18px;
+}
+
+
+.chart-container {
+    position: relative;
+
+    width: 100%;
+    height: 300px;
+
+    padding: 18px;
+
+    box-sizing: border-box;
+}
+
+
+.chart-container canvas,
+.workforce-chart-card canvas {
+    max-width: 100%;
+}
+
+
+/* Admin inline chart wrappers */
+
+.workforce-chart-card > div[style*="height"] {
+    position: relative;
+    width: 100%;
+}
+
+
+/* =========================================================
+   TABLES
+   Shared Admin + Manager
+========================================================= */
+
+.table-wrapper,
+.workforce-table-wrapper {
+    width: 100%;
+
+    overflow-x: auto;
+
+    border-radius: 0 0 var(--wf-radius) var(--wf-radius);
+}
+
+
+.workforce-table {
+    width: 100%;
+
+    min-width: 720px;
+
+    border-collapse: collapse;
+
+    background: #ffffff;
+}
+
+
+.workforce-table thead th {
+    padding: 13px 15px;
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--wf-red),
+            var(--wf-red-dark)
+        );
+
+    border-bottom: 1px solid var(--wf-red-dark);
+
+    font-size: 11px;
+    font-weight: 850;
+
+    text-align: left;
+    text-transform: uppercase;
+
+    letter-spacing: 0.35px;
+
+    white-space: nowrap;
+}
+
+
+.workforce-table tbody td {
+    padding: 13px 15px;
+
+    color: var(--wf-text);
+
+    background: #ffffff;
+
+    border-bottom: 1px solid var(--wf-border-light);
+
+    font-size: 12px;
+
+    vertical-align: middle;
+}
+
+
+.workforce-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+.workforce-table tbody tr {
+    transition: background 0.15s ease;
+}
+
+
+.workforce-table tbody tr:hover td {
+    background: #fffaf2;
+}
+
+
+.workforce-table td strong {
+    font-weight: 800;
+}
+
+
+.workforce-table td small {
+    color: var(--wf-text-secondary);
+    font-size: 10px;
+}
+
+
+.table-loading {
+    padding: 30px !important;
+
+    color: var(--wf-text-secondary) !important;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   PERFORMANCE TABLE SECTION
+========================================================= */
+
+.workforce-table-section {
+    overflow: hidden;
+}
+
+
+.workforce-table-section .section-title {
+    background: transparent;
+}
+
+
+/* =========================================================
+   PERFORMANCE SCORE BADGES
+========================================================= */
+
+.workforce-score,
+.admin-performance-badge {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 58px;
+
+    padding: 5px 9px;
+
+    border-radius: 999px;
+
+    font-size: 10px;
+    font-weight: 900;
+}
+
+
+.score-excellent {
+    color: #116b34;
+    background: #e8f7ed;
+}
+
+
+.score-good {
+    color: #1769aa;
+    background: #e8f2ff;
+}
+
+
+.score-average {
+    color: #8a6200;
+    background: #fff5d6;
+}
+
+
+.score-low {
+    color: #9b2023;
+    background: #ffe8e8;
+}
+
+
+/* =========================================================
+   PERFORMANCE FORMULA
+========================================================= */
+
+.workforce-formula-panel {
+    overflow: hidden;
+}
+
+
+.performance-formula-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, minmax(0, 1fr));
+
+    gap: 12px;
+
+    padding: 18px;
+}
+
+
+.formula-item {
+    min-width: 0;
+
+    padding: 16px;
+
+    text-align: center;
+
+    background: #ffffff;
+
+    border: 1px solid var(--wf-border);
+    border-radius: 12px;
+
+    transition: var(--wf-transition);
+}
+
+
+.formula-item:hover {
+    transform: translateY(-2px);
+
+    border-color:
+        rgba(157, 28, 31, 0.20);
+
+    box-shadow:
+        0 7px 16px rgba(15, 23, 42, 0.07);
+}
+
+
+.formula-item strong {
+    display: block;
+
+    color: var(--wf-text);
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+
+.formula-item span {
+    display: block;
+
+    margin: 8px 0 5px;
+
+    color: var(--wf-red);
+
+    font-size: 22px;
+    font-weight: 900;
+}
+
+
+.formula-item small {
+    display: block;
+
+    color: var(--wf-text-secondary);
+
+    font-size: 10px;
+    line-height: 1.45;
+}
+
+
+/* =========================================================
+   AWARDS / RECOGNITION
+========================================================= */
+
+.awards-grid,
+.workforce-award-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 14px;
+
+    padding: 18px;
+}
+
+
+.award-summary-card,
+.workforce-award-card {
+    min-width: 0;
+
+    padding: 17px;
+
+    background: #ffffff;
+
+    border: 1px solid var(--wf-border);
+    border-radius: 12px;
+
+    transition: var(--wf-transition);
+}
+
+
+.award-summary-card:hover,
+.workforce-award-card:hover {
+    transform: translateY(-2px);
+
+    border-color:
+        rgba(201, 162, 39, 0.35);
+
+    box-shadow:
+        0 8px 18px rgba(15, 23, 42, 0.07);
+}
+
+
+.award-summary-card span {
+    display: block;
+
+    color: var(--wf-text-secondary);
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+.award-summary-card strong {
+    display: block;
+
+    margin-top: 6px;
+
+    color: var(--wf-red);
+
+    font-size: 24px;
+    font-weight: 900;
+}
+
+
+.workforce-award-card h3 {
+    margin: 0 0 6px;
+
+    color: var(--wf-red);
+
+    font-size: 13px;
+    font-weight: 850;
+}
+
+
+.workforce-award-card span {
+    color: var(--wf-text-secondary);
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* Admin generated award cards */
+
+.admin-award-card {
+    padding: 16px;
+
+    background: #ffffff;
+
+    border: 1px solid var(--wf-border);
+    border-radius: 12px;
+
+    transition: var(--wf-transition);
+}
+
+
+.admin-award-card:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 18px rgba(15, 23, 42, 0.08);
+}
+
+
+.admin-award-name {
+    color: var(--wf-text);
+
+    font-size: 13px;
+    font-weight: 850;
+}
+
+
+.admin-award-title {
+    margin-top: 5px;
+
+    color: var(--wf-red);
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+
+.admin-award-basis {
+    margin-top: 8px;
+
+    color: var(--wf-text-secondary);
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   RANKING
+   Supports old manager ranking + admin ranking
+========================================================= */
+
+.workforce-ranking {
+    width: 100%;
+}
+
+
+/* Existing manager ranking */
+
+.workforce-ranking-item,
+.admin-ranking-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 14px 18px;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid var(--wf-border-light);
+
+    transition: var(--wf-transition);
+}
+
+
+.workforce-ranking-item:last-child,
+.admin-ranking-item:last-child {
+    border-bottom: none;
+}
+
+
+.workforce-ranking-item:hover,
+.admin-ranking-item:hover {
+    background: #fffaf2;
+}
+
+
+.workforce-ranking-name,
+.admin-ranking-name {
+    min-width: 0;
+    flex: 1;
+
+    color: var(--wf-text);
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+
+.admin-ranking-number {
+    width: 30px;
+    height: 30px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--wf-red),
+            var(--wf-gold)
+        );
+
+    border-radius: 50%;
+
+    font-size: 11px;
+    font-weight: 900;
+}
+
+
+.admin-ranking-info {
+    min-width: 0;
+    flex: 1;
+}
+
+
+.admin-ranking-meta {
+    margin-top: 3px;
+
+    color: var(--wf-text-secondary);
+
+    font-size: 10px;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+.workforce-ranking-score,
+.admin-ranking-score {
+    flex-shrink: 0;
+
+    color: var(--wf-red);
+
+    font-size: 13px;
+    font-weight: 900;
+}
+
+
+/* =========================================================
+   ADMIN REAL RANKING TABLE
+   Supports table-based ranking renderer
+========================================================= */
+
+.workforce-ranking-table-wrapper {
+    width: 100%;
+
+    overflow-x: auto;
+
+    background: #ffffff;
+}
+
+
+.workforce-ranking-table {
+    width: 100%;
+
+    min-width: 800px;
+
+    border-collapse: collapse;
+}
+
+
+.workforce-ranking-table thead th {
+    padding: 13px 15px;
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--wf-red),
+            var(--wf-red-dark)
+        );
+
+    font-size: 11px;
+    font-weight: 850;
+
+    text-align: left;
+    text-transform: uppercase;
+
+    white-space: nowrap;
+}
+
+
+.workforce-ranking-table tbody td {
+    padding: 13px 15px;
+
+    color: var(--wf-text);
+
+    background: #ffffff;
+
+    border-bottom: 1px solid var(--wf-border-light);
+
+    font-size: 12px;
+
+    vertical-align: middle;
+}
+
+
+.workforce-ranking-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+.workforce-ranking-table tbody tr:hover td {
+    background: #fffaf2;
+}
+
+
+.ranking-rank-cell {
+    width: 60px;
+    text-align: center !important;
+}
+
+
+.ranking-number {
+    width: 30px;
+    height: 30px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--wf-red),
+            var(--wf-gold)
+        );
+
+    border-radius: 50%;
+
+    font-size: 11px;
+    font-weight: 900;
+}
+
+
+.ranking-employee-name {
+    color: var(--wf-text);
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+
+.ranking-employee-position {
+    margin-top: 3px;
+
+    color: var(--wf-text-secondary);
+
+    font-size: 10px;
+}
+
+
+.ranking-branch {
+    color: var(--wf-text-secondary);
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+
+.ranking-metric {
+    color: var(--wf-text);
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+.ranking-score {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 65px;
+
+    padding: 5px 9px;
+
+    border-radius: 999px;
+
+    font-size: 10px;
+    font-weight: 900;
+}
+
+
+.ranking-score.score-excellent {
+    color: #116b34;
+    background: #e8f7ed;
+}
+
+
+.ranking-score.score-good {
+    color: #1769aa;
+    background: #e8f2ff;
+}
+
+
+.ranking-score.score-average {
+    color: #8a6200;
+    background: #fff5d6;
+}
+
+
+.ranking-score.score-low {
+    color: #9b2023;
+    background: #ffe8e8;
+}
+
+
+/* =========================================================
+   NOTE PANEL
+========================================================= */
+
+.workforce-note-panel {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+
+    padding: 17px 18px;
+
+    margin-bottom: 25px;
+
+    color: var(--wf-text);
+
+    background:
+        linear-gradient(
+            135deg,
+            #fffdf6,
+            #fff9e9
+        );
+
+    border: 1px solid rgba(201, 162, 39, 0.30);
+    border-radius: var(--wf-radius);
+}
+
+
+.workforce-note-panel > i {
+    margin-top: 2px;
+
+    color: var(--wf-gold);
+
+    font-size: 18px;
+}
+
+
+.workforce-note-panel strong {
+    display: block;
+
+    color: var(--wf-red);
+
+    font-size: 13px;
+    font-weight: 850;
+}
+
+
+.workforce-note-panel p {
+    margin: 5px 0 0;
+
+    color: var(--wf-text-secondary);
+
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   EMPTY / ERROR / LOADING STATES
+========================================================= */
+
+.workforce-empty,
+.admin-workforce-empty {
+    width: 100%;
+
+    padding: 30px 20px;
+
+    color: var(--wf-text-secondary);
+
+    text-align: center;
+
+    font-size: 12px;
+
+    box-sizing: border-box;
+}
+
+
+.admin-workforce-loading {
+    width: 100%;
+
+    padding: 25px;
+
+    color: var(--wf-text-secondary);
+
+    text-align: center;
+
+    font-size: 12px;
+}
+
+
+.admin-workforce-loading i {
+    margin-right: 7px;
+    color: var(--wf-red);
+}
+
+
+.admin-workforce-error {
+    display: none;
+
+    padding: 12px 15px;
+
+    margin-bottom: 18px;
+
+    color: #8b1e22;
+
+    background: #fff0f0;
+
+    border: 1px solid #f1b7b9;
+    border-radius: 10px;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+.admin-workforce-error.show {
+    display: block;
+}
+
+
+/* =========================================================
+   ADMIN KPI FIXED HEIGHT
+========================================================= */
+
+.workforce-kpi-card {
+    max-height: 180px;
+}
+
+
+.workforce-kpi-card > * {
+    min-width: 0;
+}
+
+
+.workforce-kpi-card::-webkit-scrollbar,
+.workforce-card::-webkit-scrollbar {
+    width: 4px;
+}
+
+
+.workforce-kpi-card::-webkit-scrollbar-thumb,
+.workforce-card::-webkit-scrollbar-thumb {
+    background: rgba(157, 28, 31, 0.25);
+    border-radius: 10px;
+}
+
+
+/* =========================================================
+   RESPONSIVE - LARGE TABLETS
+========================================================= */
+
+@media (max-width: 1200px) {
+
+    .workforce-kpi-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+
+    .workforce-ai-content {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+
+    .workforce-ai-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+
+    .performance-formula-grid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE - TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .workforce-page,
+    .workforce-container {
+        padding: 18px;
+    }
+
+
+    .workforce-header,
+    .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+
+    .ai-workforce-brand {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+
+    .workforce-chart-grid {
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .workforce-chart-wide {
+        grid-column: span 1;
+    }
+
+
+    .performance-formula-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+
+    .awards-grid,
+    .workforce-award-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE - MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .workforce-page,
+    .workforce-container {
+        padding: 14px;
+    }
+
+
+    .workforce-title h1,
+    .page-header h1 {
+        font-size: 22px;
+    }
+
+
+    .workforce-title p,
+    .page-header p {
+        font-size: 12px;
+    }
+
+
+    .workforce-toolbar,
+    .workforce-filter {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+
+    .workforce-period,
+    .workforce-filter > div {
+        width: 100%;
+    }
+
+
+    .workforce-date-range {
+        width: 100%;
+    }
+
+
+    .workforce-date-range input,
+    .workforce-filter input,
+    .workforce-filter select {
+        flex: 1;
+        min-width: 0;
+        width: 100%;
+    }
+
+
+    .workforce-refresh-btn,
+    .workforce-filter .btn-primary {
+        width: 100%;
+    }
+
+
+    .workforce-kpi-grid {
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .workforce-kpi-card,
+    .workforce-card {
+        min-height: 125px;
+    }
+
+
+    .workforce-ai-content,
+    .workforce-ai-grid {
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .performance-formula-grid {
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .awards-grid,
+    .workforce-award-grid {
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .workforce-ai-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+
+    .ai-status {
+        align-self: flex-start;
+    }
+
+
+    .chart-container {
+        height: 260px;
+        padding: 12px;
+    }
+
+
+    .section-title,
+    .workforce-section-header {
+        padding: 15px;
+    }
+
+
+    .workforce-note-panel {
+        padding: 15px;
+    }
+
+}
+
+
+/* =========================================================
+   DARK MODE
+   Shared Admin + Manager
+========================================================= */
+
+[data-theme="dark"] {
+
+    --wf-text: #f3f4f6;
+    --wf-text-secondary: #aeb4bd;
+    --wf-muted: #858c96;
+
+    --wf-border: #30353d;
+    --wf-border-light: #292e35;
+
+    --wf-card: #181b1f;
+    --wf-page: #101214;
+
+    --wf-red-light: #301719;
+    --wf-gold-light: #302b18;
+}
+
+
+/* =========================================================
+   DARK PAGE ELEMENTS
+========================================================= */
+
+[data-theme="dark"] .workforce-title h1,
+[data-theme="dark"] .page-header h1,
+[data-theme="dark"] .page-kicker,
+[data-theme="dark"] .workforce-section-header h2,
+[data-theme="dark"] .section-title h2,
+[data-theme="dark"] .chart-header h3 {
+    color: #e85b60;
+}
+
+
+[data-theme="dark"] .workforce-title p,
+[data-theme="dark"] .page-header p,
+[data-theme="dark"] .section-title p {
+    color: var(--wf-text-secondary);
+}
+
+
+/* =========================================================
+   DARK AI BRAND
+========================================================= */
+
+[data-theme="dark"] .ai-workforce-brand {
+    background: #181b1f;
+    border-color: #30353d;
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+
+[data-theme="dark"] .ai-workforce-brand h3 {
+    color: #e85b60;
+}
+
+
+[data-theme="dark"] .ai-workforce-brand span {
+    color: #9da4ae;
+}
+
+
+/* =========================================================
+   DARK TOOLBAR / FILTER
+========================================================= */
+
+[data-theme="dark"] .workforce-toolbar,
+[data-theme="dark"] .workforce-filter {
+    background: #181b1f;
+    border-color: #30353d;
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+
+[data-theme="dark"] .workforce-date-range input,
+[data-theme="dark"] .workforce-filter input,
+[data-theme="dark"] .workforce-filter select {
+    color: #f3f4f6;
+    background: #121518;
+    border-color: #3a4048;
+}
+
+
+[data-theme="dark"] .workforce-date-range input:focus,
+[data-theme="dark"] .workforce-filter input:focus,
+[data-theme="dark"] .workforce-filter select:focus {
+    border-color: #c53a3f;
+
+    box-shadow:
+        0 0 0 3px rgba(197, 58, 63, 0.15);
+}
+
+
+/* =========================================================
+   DARK KPI
+========================================================= */
+
+[data-theme="dark"] .workforce-kpi-card,
+[data-theme="dark"] .workforce-card {
+    color: #f3f4f6;
+
+    background: #181b1f;
+
+    border-color: #30353d;
+
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+
+[data-theme="dark"] .workforce-kpi-card:hover,
+[data-theme="dark"] .workforce-card:hover {
+    background: #1b1f24;
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.32);
+}
+
+
+[data-theme="dark"] .workforce-kpi-label,
+[data-theme="dark"] .workforce-card span {
+    color: #aeb4bd;
+}
+
+
+[data-theme="dark"] .workforce-kpi-value,
+[data-theme="dark"] .workforce-card h2 {
+    color: #e85b60;
+}
+
+
+[data-theme="dark"] .workforce-kpi-description {
+    color: #858c96;
+}
+
+
+[data-theme="dark"] .workforce-card-icon {
+    color: #e85b60;
+
+    background:
+        linear-gradient(
+            135deg,
+            #301719,
+            #302b18
+        );
+
+    border-color: #4b3031;
+}
+
+
+/* =========================================================
+   DARK GENERAL CARDS
+========================================================= */
+
+[data-theme="dark"] .workforce-section,
+[data-theme="dark"] .workforce-table-section,
+[data-theme="dark"] .workforce-chart-card,
+[data-theme="dark"] .workforce-formula-panel,
+[data-theme="dark"] .workforce-ai-panel {
+    background: #181b1f;
+    border-color: #30353d;
+
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.24);
+}
+
+
+[data-theme="dark"] .workforce-section-header,
+[data-theme="dark"] .section-title,
+[data-theme="dark"] .chart-header {
+    border-bottom-color: #292e35;
+}
+
+
+[data-theme="dark"] .section-title > i,
+[data-theme="dark"] .chart-header i {
+    color: #d7b84c;
+}
+
+
+/* =========================================================
+   DARK AI CONTENT
+========================================================= */
+
+[data-theme="dark"] .ai-insight-box,
+[data-theme="dark"] .workforce-ai-card,
+[data-theme="dark"] .admin-ai-card,
+[data-theme="dark"] .formula-item,
+[data-theme="dark"] .award-summary-card,
+[data-theme="dark"] .workforce-award-card,
+[data-theme="dark"] .admin-award-card {
+    color: #f3f4f6;
+
+    background: #1b1f24;
+
+    border-color: #30353d;
+}
+
+
+[data-theme="dark"] .ai-insight-box:hover,
+[data-theme="dark"] .workforce-ai-card:hover,
+[data-theme="dark"] .admin-ai-card:hover,
+[data-theme="dark"] .formula-item:hover,
+[data-theme="dark"] .award-summary-card:hover,
+[data-theme="dark"] .workforce-award-card:hover,
+[data-theme="dark"] .admin-award-card:hover {
+    background: #20242a;
+}
+
+
+[data-theme="dark"] .ai-insight-box h4,
+[data-theme="dark"] .workforce-ai-card h3,
+[data-theme="dark"] .admin-ai-title,
+[data-theme="dark"] .admin-award-title {
+    color: #e85b60;
+}
+
+
+[data-theme="dark"] .ai-insight-box p,
+[data-theme="dark"] .workforce-ai-card p,
+[data-theme="dark"] .admin-ai-text,
+[data-theme="dark"] .admin-award-basis {
+    color: #aeb4bd;
+}
+
+
+[data-theme="dark"] .ai-insight-icon {
+    color: #e85b60;
+    background: #301719;
+}
+
+
+[data-theme="dark"] .formula-item strong,
+[data-theme="dark"] .admin-award-name {
+    color: #f3f4f6;
+}
+
+
+[data-theme="dark"] .formula-item span,
+[data-theme="dark"] .award-summary-card strong {
+    color: #e85b60;
+}
+
+
+/* =========================================================
+   DARK TABLE
+========================================================= */
+
+[data-theme="dark"] .workforce-table,
+[data-theme="dark"] .workforce-ranking-table {
+    background: #181b1f;
+}
+
+
+[data-theme="dark"] .workforce-table tbody td,
+[data-theme="dark"] .workforce-ranking-table tbody td {
+    color: #e5e7eb;
+
+    background: #181b1f;
+
+    border-bottom-color: #292e35;
+}
+
+
+[data-theme="dark"] .workforce-table tbody tr:hover td,
+[data-theme="dark"] .workforce-ranking-table tbody tr:hover td {
+    background: #20242a;
+}
+
+
+[data-theme="dark"] .workforce-table td small,
+[data-theme="dark"] .ranking-employee-position,
+[data-theme="dark"] .ranking-branch,
+[data-theme="dark"] .ranking-metric {
+    color: #9da4ae;
+}
+
+
+/* =========================================================
+   DARK RANKING
+========================================================= */
+
+[data-theme="dark"] .workforce-ranking-item,
+[data-theme="dark"] .admin-ranking-item {
+    color: #f3f4f6;
+
+    background: #181b1f;
+
+    border-bottom-color: #292e35;
+}
+
+
+[data-theme="dark"] .workforce-ranking-item:hover,
+[data-theme="dark"] .admin-ranking-item:hover {
+    background: #20242a;
+}
+
+
+[data-theme="dark"] .workforce-ranking-name,
+[data-theme="dark"] .admin-ranking-name,
+[data-theme="dark"] .ranking-employee-name {
+    color: #f3f4f6;
+}
+
+
+[data-theme="dark"] .admin-ranking-meta {
+    color: #9da4ae;
+}
+
+
+[data-theme="dark"] .workforce-ranking-score,
+[data-theme="dark"] .admin-ranking-score {
+    color: #e85b60;
+}
+
+
+/* =========================================================
+   DARK NOTE
+========================================================= */
+
+[data-theme="dark"] .workforce-note-panel {
+    color: #e5e7eb;
+
+    background:
+        linear-gradient(
+            135deg,
+            #211f17,
+            #252116
+        );
+
+    border-color: #55491f;
+}
+
+
+[data-theme="dark"] .workforce-note-panel strong {
+    color: #e85b60;
+}
+
+
+[data-theme="dark"] .workforce-note-panel p {
+    color: #aeb4bd;
+}
+
+
+/* =========================================================
+   DARK PERIOD BUTTONS
+========================================================= */
+
+[data-theme="dark"] .workforce-period-btn {
+    color: #e85b60;
+
+    background: #301719;
+
+    border-color: #4b3031;
+}
+
+
+[data-theme="dark"] .workforce-period-btn:hover {
+    color: #ffffff;
+    background: var(--wf-red);
+}
+
+
+[data-theme="dark"] .workforce-week-control button {
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   DARK BUTTONS
+========================================================= */
+
+[data-theme="dark"] .workforce-refresh-btn,
+[data-theme="dark"] .btn-primary {
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #a82227,
+            #741316
+        );
+
+    border-color: #741316;
+}
+
+
+[data-theme="dark"] .workforce-refresh-btn:hover,
+[data-theme="dark"] .btn-primary:hover {
+    background:
+        linear-gradient(
+            135deg,
+            #bd2c31,
+            #83171a
+        );
+}
+
+
+/* =========================================================
+   DARK ERROR
+========================================================= */
+
+[data-theme="dark"] .admin-workforce-error {
+    color: #ffb4b7;
+
+    background: #301719;
+
+    border-color: #653235;
+}
+
+
+/* =========================================================
+   DARK EMPTY / LOADING
+========================================================= */
+
+[data-theme="dark"] .workforce-empty,
+[data-theme="dark"] .admin-workforce-empty,
+[data-theme="dark"] .admin-workforce-loading,
+[data-theme="dark"] .table-loading {
+    color: #9da4ae;
+}
+
+
+/* =========================================================
+   DARK SCROLLBAR
+========================================================= */
+
+[data-theme="dark"] .workforce-kpi-card::-webkit-scrollbar-thumb,
+[data-theme="dark"] .workforce-card::-webkit-scrollbar-thumb {
+    background: rgba(232, 91, 96, 0.35);
+}
+
+
+/* =========================================================
+   FINAL RED / GOLD ACCENTS
+========================================================= */
+
+.workforce-card::after,
+.workforce-kpi-card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 90px;
+    height: 90px;
+
+    right: -45px;
+    bottom: -45px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(201, 162, 39, 0.08),
+            transparent 70%
+        );
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   ACCESSIBILITY / REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .workforce-kpi-card,
+    .workforce-card,
+    .workforce-chart-card,
+    .workforce-ai-card,
+    .admin-ai-card,
+    .formula-item,
+    .award-summary-card,
+    .workforce-award-card,
+    .admin-award-card,
+    .workforce-ranking-item,
+    .admin-ranking-item,
+    .workforce-refresh-btn,
+    .btn-primary,
+    .workforce-period-btn {
+        transition: none;
+    }
+
+}
+
+/* =========================================================
+   ADMIN WORKFORCE
+   MONTH NAVIGATION
+========================================================= */
+
+.admin-workforce-toolbar {
+
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: flex-start;
+
+    gap: 18px;
+
+    width: 100%;
+
+}
+
+
+/* =========================================================
+   ANALYSIS PERIOD
+========================================================= */
+
+.admin-workforce-toolbar .workforce-period {
+
+    flex: 1 1 auto;
+
+    min-width: 260px;
+
+}
+
+
+.admin-workforce-toolbar
+.workforce-period > label,
+
+.admin-workforce-toolbar
+.workforce-branch-filter > label {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+}
+
+
+/* =========================================================
+   MONTH NAVIGATION
+========================================================= */
+
+.workforce-month-navigation {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-start;
+
+    gap: 10px;
+
+    min-height: 40px;
+
+}
+
+
+/* Previous / Next buttons */
+
+.workforce-month-navigation
+.workforce-period-btn {
+
+    width: 38px;
+
+    height: 38px;
+
+    min-width: 38px;
+
+    min-height: 38px;
+
+    flex: 0 0 38px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 0;
+
+    border: 1px solid var(--wf-border);
+
+    border-radius: 9px;
+
+    background: var(--wf-card);
+
+    color: var(--wf-text);
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+
+}
+
+
+.workforce-month-navigation
+.workforce-period-btn:hover {
+
+    background: var(--wf-red);
+
+    color: #ffffff;
+
+    border-color: var(--wf-red);
+
+    transform: translateY(-1px);
+
+}
+
+
+.workforce-month-navigation
+.workforce-period-btn:active {
+
+    transform: translateY(0);
+
+}
+
+
+/* =========================================================
+   MONTH LABEL
+========================================================= */
+
+.workforce-month-navigation
+.workforce-period-label {
+
+    min-width: 175px;
+
+    margin: 0;
+
+    padding: 0 8px;
+
+    color: var(--wf-text);
+
+    font-size: 15px;
+
+    font-weight: 800;
+
+    line-height: 38px;
+
+    text-align: center;
+
+    white-space: nowrap;
+
+}
+
+
+/* =========================================================
+   BRANCH FILTER
+========================================================= */
+
+.workforce-branch-filter {
+
+    flex: 0 0 220px;
+
+    min-width: 180px;
+
+}
+
+
+.workforce-branch-filter select {
+
+    width: 100%;
+
+    min-width: 0;
+
+    height: 40px;
+
+    box-sizing: border-box;
+
+}
+
+
+/* =========================================================
+   APPLY BUTTON
+========================================================= */
+
+.workforce-apply-btn {
+
+    flex: 0 0 auto;
+
+    min-height: 40px;
+
+    align-self: flex-end;
+
+}
+
+
+/* =========================================================
+   ADMIN WORKFORCE KPI CARDS
+   FIXES HORIZONTAL CONTENT PROBLEM
+========================================================= */
+
+.workforce-kpi-card {
+
+    /*
+       IMPORTANT:
+       The original shared CSS uses display:flex.
+       That causes:
+
+       Label | Value | Description
+
+       We want:
+
+       Label
+       Value
+       Description
+    */
+
+    display: block !important;
+
+    position: relative;
+
+    width: 100%;
+
+    min-width: 0;
+
+    min-height: 128px;
+
+    height: 100%;
+
+    max-height: none;
+
+    padding: 21px 20px 19px;
+
+    box-sizing: border-box;
+
+    overflow: hidden;
+
+}
+
+
+/* =========================================================
+   KPI CONTENT
+========================================================= */
+
+.workforce-kpi-card
+.workforce-kpi-label {
+
+    display: block;
+
+    width: 100%;
+
+    margin: 0;
+
+    padding: 0;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+
+    line-height: 1.35;
+
+}
+
+
+/* KPI NUMBER */
+
+.workforce-kpi-card
+.workforce-kpi-value {
+
+    display: block;
+
+    width: 100%;
+
+    margin: 7px 0 0;
+
+    padding: 0;
+
+    line-height: 1.05;
+
+    white-space: nowrap;
+
+}
+
+
+/* KPI DESCRIPTION */
+
+.workforce-kpi-card
+.workforce-kpi-description {
+
+    display: block;
+
+    width: 100%;
+
+    margin: 7px 0 0;
+
+    padding: 0;
+
+    line-height: 1.35;
+
+    white-space: normal;
+
+}
+
+
+/* Make sure the content stays above the
+   decorative top border */
+
+.workforce-kpi-card > div,
+
+.workforce-kpi-card > p {
+
+    position: relative;
+
+    z-index: 1;
+
+}
+
+
+/* =========================================================
+   KPI GRID
+========================================================= */
+
+.workforce-kpi-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 16px;
+
+    align-items: stretch;
+
+}
+
+
+/* =========================================================
+   LARGE TABLET
+========================================================= */
+
+@media (max-width: 1200px) {
+
+    .workforce-kpi-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+
+    .workforce-kpi-card {
+
+        min-height: 126px;
+
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .admin-workforce-toolbar {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        width: 100%;
+
+    }
+
+
+    .admin-workforce-toolbar
+    .workforce-period,
+
+    .workforce-branch-filter,
+
+    .workforce-apply-btn {
+
+        width: 100%;
+
+        min-width: 0;
+
+        flex: 1 1 auto;
+
+    }
+
+
+    .workforce-month-navigation {
+
+        width: 100%;
+
+        justify-content: space-between;
+
+    }
+
+
+    .workforce-month-navigation
+    .workforce-period-label {
+
+        flex: 1 1 auto;
+
+        min-width: 0;
+
+    }
+
+
+    .workforce-apply-btn {
+
+        align-self: stretch;
+
+    }
+
+
+    .workforce-kpi-grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 450px) {
+
+    .workforce-month-navigation
+    .workforce-period-label {
+
+        font-size: 14px;
+
+    }
+
+
+    .workforce-month-navigation
+    .workforce-period-btn {
+
+        width: 36px;
+
+        height: 36px;
+
+        min-width: 36px;
+
+    }
+
+
+    .workforce-kpi-card {
+
+        min-height: 120px;
+
+        padding:
+            18px 16px;
+
+    }
+
+}
+/* =====================================
+   WORKFORCE REPORT PRINT
+===================================== */
+
+
+#workforceReportPrint{
+
+    display:none;
+
+}
+
+
+
+@media print{
+
+
+body *{
+
+    visibility:hidden;
+
+}
+
+
+#workforceReportPrint,
+#workforceReportPrint *{
+
+    visibility:visible;
+
+}
+
+
+
+#workforceReportPrint{
+
+    display:block;
+
+    position:absolute;
+
+    left:0;
+
+    top:0;
+
+    width:100%;
+
+}
+
+
+
+.workforce-report-table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    margin-bottom:25px;
+
+}
+
+
+
+.workforce-report-table th,
+.workforce-report-table td{
+
+    border:1px solid #333;
+
+    padding:8px;
+
+    font-size:12px;
+
+}
+
+
+
+.workforce-report-title{
+
+    text-align:center;
+
+    margin-bottom:20px;
+
+}
+
+
+}

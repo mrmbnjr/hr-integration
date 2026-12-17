@@ -1,0 +1,2809 @@
+/*==================================================
+ RAM-YUM WMS
+ SHARED TIMESHEET CSS
+==================================================*/
+
+
+.shared-timesheet{
+
+    width:100%;
+
+}
+
+
+
+
+
+
+
+/*==================================================
+ PAGE WEEK ACTIONS
+==================================================*/
+
+
+.timesheet-actions{
+
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+
+}
+
+
+
+.timesheet-actions button{
+
+
+    width:40px;
+
+    height:40px;
+
+
+    border-radius:10px;
+
+
+    border:1px solid var(--border);
+
+
+    background:var(--surface);
+
+
+    color:var(--text);
+
+
+    cursor:pointer;
+
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+
+    transition:.25s ease;
+
+
+}
+
+
+
+
+.timesheet-actions button:hover{
+
+
+    border-color:var(--ram-gold);
+
+
+    color:var(--ram-gold);
+
+
+    transform:translateY(-2px);
+
+
+}
+
+
+
+
+
+#timesheetWeek{
+
+
+    font-weight:900;
+
+    color:var(--text);
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ MAIN CONTAINER
+==================================================*/
+
+
+.timesheet-container{
+
+
+    width:100%;
+
+
+    background:var(--surface);
+
+
+    border:1px solid var(--border);
+
+
+    border-radius:20px;
+
+
+    padding:25px;
+
+
+    margin-bottom:22px;
+
+
+    box-shadow:var(--shadow);
+
+
+}
+
+
+
+
+
+
+
+
+/*==================================================
+ HEADER
+==================================================*/
+
+
+.timesheet-header{
+
+
+    display:flex;
+
+
+    align-items:center;
+
+
+    justify-content:space-between;
+
+
+    margin-bottom:20px;
+
+
+}
+
+
+
+.timesheet-header > div:first-child{
+
+
+    display:flex;
+
+
+    align-items:center;
+
+
+    gap:12px;
+
+
+}
+
+
+
+.timesheet-header i{
+
+
+    font-size:22px;
+
+
+    color:var(--ram-gold);
+
+
+}
+
+
+
+.timesheet-header h2{
+
+
+    margin:0;
+
+
+    font-size:20px;
+
+
+    font-weight:950;
+
+
+    color:var(--text);
+
+
+}
+
+
+
+
+.timesheet-status{
+
+
+    padding:8px 15px;
+
+
+    border-radius:20px;
+
+
+    background:rgba(216,169,40,.12);
+
+
+    color:var(--ram-gold);
+
+
+    font-size:12px;
+
+
+    font-weight:900;
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ TABLE WRAPPER
+==================================================*/
+
+
+.timesheet-table-wrapper{
+
+
+    width:100%;
+
+
+    overflow-x:auto;
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ TABLE
+==================================================*/
+
+
+.timesheet-table{
+
+
+    width:100%;
+
+
+    border-collapse:collapse;
+
+
+    min-width:900px;
+
+
+}
+
+
+
+
+.timesheet-table th{
+
+
+    padding:15px;
+
+
+    background:var(--background);
+
+
+    color:var(--muted);
+
+
+    text-align:left;
+
+
+    font-size:12px;
+
+
+    font-weight:950;
+
+
+    text-transform:uppercase;
+
+
+    white-space:nowrap;
+
+
+}
+
+
+
+
+
+.timesheet-table td{
+
+
+    padding:15px;
+
+
+    border-bottom:1px solid var(--border);
+
+
+    color:var(--text);
+
+
+    font-size:14px;
+
+
+}
+
+
+
+
+
+.timesheet-table tr:hover{
+
+
+    background:rgba(216,169,40,.05);
+
+
+}
+
+
+
+
+
+
+
+
+
+
+/*==================================================
+ EMPLOYEE CLICK BUTTON
+==================================================*/
+
+
+.employee-link{
+
+
+    background:none;
+
+
+    border:none;
+
+
+    padding:0;
+
+
+    cursor:pointer;
+
+
+    color:var(--ram-gold);
+
+
+    font-weight:900;
+
+
+    font-size:14px;
+
+
+}
+
+
+
+
+
+.employee-link:hover{
+
+
+    text-decoration:underline;
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ EMPLOYEE DETAIL ANIMATION
+==================================================*/
+
+
+.employee-timesheet-panel{
+
+
+    animation:
+    timesheetSlide .35s ease;
+
+
+}
+
+
+
+@keyframes timesheetSlide{
+
+
+from{
+
+
+opacity:0;
+
+transform:translateY(-15px);
+
+
+}
+
+
+to{
+
+
+opacity:1;
+
+transform:translateY(0);
+
+
+}
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ HOURS BADGES
+==================================================*/
+
+
+.hours-badge{
+
+
+    display:inline-flex;
+
+
+    align-items:center;
+
+
+    padding:6px 12px;
+
+
+    border-radius:20px;
+
+
+    background:rgba(46,204,113,.15);
+
+
+    color:#2ecc71;
+
+
+    font-weight:900;
+
+
+    font-size:12px;
+
+
+}
+
+
+
+
+
+.ot-badge{
+
+
+    display:inline-flex;
+
+
+    align-items:center;
+
+
+    padding:6px 12px;
+
+
+    border-radius:20px;
+
+
+    background:rgba(231,76,60,.15);
+
+
+    color:#e74c3c;
+
+
+    font-weight:900;
+
+
+    font-size:12px;
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ BIOMETRIC BUTTON
+ MANAGER ONLY
+==================================================*/
+
+
+.biometric-action{
+
+
+    min-width:80px;
+
+
+    padding:8px 14px;
+
+
+    border-radius:10px;
+
+
+    border:1px solid var(--ram-gold);
+
+
+    background:rgba(216,169,40,.12);
+
+
+    color:var(--ram-gold);
+
+
+    font-weight:900;
+
+
+    cursor:pointer;
+
+
+    transition:.25s ease;
+
+
+}
+
+
+
+
+.biometric-action:hover{
+
+
+    background:var(--ram-gold);
+
+
+    color:#111;
+
+
+}
+
+
+
+
+
+.biometric-action:disabled{
+
+
+    opacity:.5;
+
+
+    cursor:not-allowed;
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ ADMIN VIEW ONLY
+==================================================*/
+
+
+.shared-timesheet[data-role="admin"] 
+.employee-detail-table td{
+
+
+    cursor:default;
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ EMPTY STATE
+==================================================*/
+
+
+.timesheet-table td[colspan]{
+
+
+    text-align:center;
+
+
+    padding:35px;
+
+
+    color:var(--muted);
+
+
+    font-weight:700;
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ RESPONSIVE
+==================================================*/
+
+
+@media(max-width:1000px){
+
+
+
+.timesheet-header{
+
+
+    flex-direction:column;
+
+
+    align-items:flex-start;
+
+
+    gap:15px;
+
+
+}
+
+
+
+}
+
+
+
+
+@media(max-width:600px){
+
+
+
+.timesheet-container{
+
+
+    padding:15px;
+
+
+}
+
+
+
+}
+
+/* ==========================================
+   TIMESHEET PAGE DESIGN
+========================================== */
+
+
+/* MAIN CARD */
+
+.timesheet-card,
+.attendance-card,
+.employee-list-card {
+
+    background:#ffffff;
+
+    border-radius:24px;
+
+    padding:24px;
+
+    box-shadow:
+    0 8px 25px rgba(0,0,0,0.06);
+
+    border:1px solid rgba(0,0,0,0.05);
+
+}
+
+
+/* TABLE WRAPPER */
+
+.timesheet-table-wrapper {
+
+    overflow:hidden;
+
+    border-radius:18px;
+
+}
+
+
+
+/* TABLE */
+
+.timesheet-table {
+
+    width:100%;
+
+    border-collapse:separate;
+
+    border-spacing:0;
+
+}
+
+
+/* HEADER */
+
+.timesheet-table thead th {
+
+    background:#f7f3e8;
+
+    color:#6d7280;
+
+    font-size:13px;
+
+    font-weight:800;
+
+    text-transform:uppercase;
+
+    padding:16px;
+
+    letter-spacing:.4px;
+
+}
+
+
+/* ROUND HEADER */
+
+.timesheet-table thead th:first-child {
+
+    border-top-left-radius:15px;
+
+}
+
+
+.timesheet-table thead th:last-child {
+
+    border-top-right-radius:15px;
+
+}
+
+
+
+/* BODY */
+
+.timesheet-table tbody tr {
+
+    transition:.2s ease;
+
+}
+
+
+
+.timesheet-table tbody tr:hover {
+
+    background:#fffaf0;
+
+}
+
+
+
+.timesheet-table tbody td {
+
+    padding:16px;
+
+    border-bottom:1px solid #eee5d8;
+
+    font-size:14px;
+
+    color:#353535;
+
+    vertical-align:middle;
+
+}
+
+
+
+/* DATE */
+
+.timesheet-table td:first-child {
+
+    font-weight:700;
+
+    color:#555;
+
+}
+
+
+
+/* SCHEDULE */
+
+.schedule-time {
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:4px;
+
+}
+
+
+.schedule-time .shift {
+
+    font-weight:800;
+
+    color:#b28b00;
+
+}
+
+
+
+.schedule-time small {
+
+    color:#777;
+
+    font-size:12px;
+
+}
+
+
+
+/* SCAN BUTTON */
+
+.scan-btn {
+
+    min-width:75px;
+
+    height:38px;
+
+    border-radius:12px;
+
+    border:1px solid #e8b200;
+
+    background:#fff8df;
+
+    color:#d49b00;
+
+    font-weight:800;
+
+    font-size:12px;
+
+    cursor:pointer;
+
+    transition:.2s ease;
+
+}
+
+
+
+.scan-btn:hover {
+
+    background:#e8b200;
+
+    color:white;
+
+    transform:translateY(-2px);
+
+}
+
+
+
+/* TOTAL HOURS */
+
+.hours-value {
+
+    font-weight:800;
+
+    color:#333;
+
+}
+
+
+
+/* OT */
+
+.ot-value {
+
+    font-weight:700;
+
+    color:#b00020;
+
+}
+
+
+
+/* ==========================================
+   EMPLOYEE LIST
+========================================== */
+
+
+.employee-list-table {
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+
+.employee-list-table th {
+
+    background:#f7f3e8;
+
+    padding:15px;
+
+    color:#737373;
+
+    font-size:12px;
+
+    text-transform:uppercase;
+
+}
+
+
+
+.employee-list-table td {
+
+    padding:15px;
+
+    border-bottom:1px solid #eee;
+
+}
+
+
+
+.employee-list-table tbody tr:hover {
+
+    background:#fff9ed;
+
+}
+
+
+
+/* EMPLOYEE NAME */
+
+.employee-name {
+
+    font-weight:700;
+
+    color:#333;
+
+}
+
+
+
+/* POSITION */
+
+.employee-position {
+
+    color:#666;
+
+}
+
+
+
+/* ==========================================
+   PAGE HEADER
+========================================== */
+
+
+.timesheet-header {
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:25px;
+
+}
+
+
+
+.timesheet-header h1 {
+
+    font-size:38px;
+
+    font-weight:900;
+
+    margin:0;
+
+}
+
+
+
+.week-switch {
+
+    background:white;
+
+    padding:10px 18px;
+
+    border-radius:14px;
+
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+
+}
+
+/* ==========================================
+   TIMESHEET UI ENHANCEMENT
+========================================== */
+
+
+.employee-timesheet-panel{
+
+    margin-top:25px;
+
+}
+
+
+
+.timesheet-container{
+
+    background:var(--surface);
+
+    border-radius:24px;
+
+    border:1px solid var(--border);
+
+    padding:28px;
+
+    box-shadow:var(--shadow);
+
+    margin-bottom:25px;
+
+}
+
+
+
+/* TABLE */
+
+.timesheet-table{
+
+    width:100%;
+
+    border-collapse:separate;
+
+    border-spacing:0;
+
+    overflow:hidden;
+
+}
+
+
+
+.timesheet-table thead th{
+
+    background:#f8f3e6;
+
+    color:#707070;
+
+    font-size:12px;
+
+    font-weight:900;
+
+    text-transform:uppercase;
+
+    padding:16px;
+
+}
+
+
+
+.timesheet-table tbody td{
+
+    padding:16px;
+
+    border-bottom:1px solid #eee5d8;
+
+    font-size:14px;
+
+    vertical-align:middle;
+
+}
+
+
+
+.timesheet-table tbody tr{
+
+    transition:.2s ease;
+
+}
+
+
+
+.timesheet-table tbody tr:hover{
+
+    background:#fff9ed;
+
+}
+
+
+
+/* SCHEDULE DISPLAY */
+
+.employee-detail-table td:nth-child(2){
+
+    font-weight:800;
+
+    color:#b28b00;
+
+}
+
+
+
+/* SCAN BUTTONS */
+
+.employee-detail-table button{
+
+    min-width:75px;
+
+    height:36px;
+
+    border-radius:12px;
+
+    border:1px solid var(--ram-gold);
+
+    background:#fff8df;
+
+    color:#c89500;
+
+    font-weight:900;
+
+    cursor:pointer;
+
+    transition:.2s ease;
+
+}
+
+
+
+.employee-detail-table button:hover{
+
+    background:var(--ram-gold);
+
+    color:white;
+
+    transform:translateY(-2px);
+
+}
+
+
+
+/* EMPLOYEE PROFILE */
+
+.employee-profile-card{
+
+    background:var(--surface);
+
+    border-radius:22px;
+
+    padding:22px 28px;
+
+    margin-bottom:20px;
+
+    border:1px solid var(--border);
+
+    box-shadow:var(--shadow);
+
+}
+
+
+
+.employee-profile-card h2{
+
+    margin:10px 0;
+
+    font-size:28px;
+
+    font-weight:900;
+
+}
+
+
+
+.profile-details{
+
+    display:flex;
+
+    gap:18px;
+
+    color:#666;
+
+    font-size:14px;
+
+}
+
+
+
+/* TABLE HEADER */
+
+.timesheet-header h2{
+
+    font-size:20px;
+
+    font-weight:900;
+
+}
+
+
+
+.timesheet-status{
+
+    background:#fff5d6;
+
+    color:#b28b00;
+
+    padding:8px 15px;
+
+    border-radius:20px;
+
+    font-size:12px;
+
+    font-weight:800;
+
+}
+
+
+
+/* EMPLOYEE LIST */
+
+#employeeListBody tr{
+
+    cursor:pointer;
+
+}
+
+
+
+#employeeListBody tr:hover{
+
+    background:#fff9ed;
+
+}
+
+
+
+#employeeListBody td{
+
+    padding:16px;
+
+}
+
+/* ==========================================
+   EMPLOYEE SELECT BUTTON
+========================================== */
+
+.employee-select-btn {
+
+    background: transparent;
+
+    border: none;
+
+    padding: 0;
+
+    font-size: 15px;
+
+    font-weight: 800;
+
+    color: #333;
+
+    cursor: pointer;
+
+    text-align: left;
+
+    transition: .2s ease;
+
+}
+
+
+
+.employee-select-btn:hover {
+
+    color: #c99a00;
+
+    transform: translateX(4px);
+
+}
+
+
+
+/* optional: remove default button focus */
+
+.employee-select-btn:focus {
+
+    outline:none;
+
+}
+
+.employee-select-btn::after {
+
+    content:" →";
+
+    opacity:0;
+
+    transition:.2s ease;
+
+}
+
+
+
+.employee-select-btn:hover::after {
+
+    opacity:1;
+
+}
+
+/* ==========================================
+   EMPLOYEE TIMESHEET MAIN CARD
+========================================== */
+
+.employee-timesheet-panel {
+
+    background: var(--surface);
+
+    border-radius: 28px;
+
+    padding: 30px;
+
+    box-shadow: var(--shadow);
+
+    border:1px solid var(--border);
+
+    margin-top:25px;
+
+}
+
+
+/* EMPLOYEE PROFILE CENTER */
+
+.employee-profile-card {
+
+    background:transparent;
+
+    box-shadow:none;
+
+    border:none;
+
+    text-align:center;
+
+    padding:10px 0 35px;
+
+    position:relative;
+
+}
+
+
+/* NAME */
+
+.employee-profile-card h2 {
+
+    font-size:32px;
+
+    font-weight:900;
+
+    margin:8px 0;
+
+}
+
+
+/* DETAILS */
+
+.profile-details {
+
+    justify-content:center;
+
+    display:flex;
+
+    gap:18px;
+
+    color:#777;
+
+    font-weight:600;
+
+}
+
+
+/* TRIANGLE DIVIDER */
+
+.employee-profile-card::after {
+
+    content:"";
+
+    position:absolute;
+
+    bottom:0;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:0;
+
+    height:0;
+
+    border-left:18px solid transparent;
+
+    border-right:18px solid transparent;
+
+    border-top:18px solid #f7f3e8;
+
+}
+
+
+
+/* ATTENDANCE SECTION */
+
+.timesheet-header {
+
+    text-align:center;
+
+    margin-top:20px;
+
+}
+
+
+.timesheet-header h2 {
+
+    font-size:22px;
+
+    font-weight:900;
+
+}
+
+
+
+/* TABLE INSIDE SAME CARD */
+
+.employee-detail-table {
+
+    margin-top:15px;
+
+}
+/* ==========================================================
+   RAM-YUM WMS
+   TIMESHEET MODAL + VIEW ONLY + WEEK SYNC
+========================================================== */
+
+
+/* ----------------------------------------------------------
+   PREVENT BACKGROUND SCROLL WHEN MODAL IS OPEN
+---------------------------------------------------------- */
+
+body.timesheet-modal-open {
+    overflow: hidden;
+}
+
+
+
+/* ----------------------------------------------------------
+   EMPLOYEE LIST ACTION
+---------------------------------------------------------- */
+
+.shared-timesheet
+.employee-list-table
+th:last-child,
+
+.shared-timesheet
+.employee-list-table
+td:last-child {
+
+    text-align: center;
+
+    width: 170px;
+
+}
+
+
+
+.employee-view-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    border: 0;
+
+    border-radius: 8px;
+
+    padding: 9px 13px;
+
+    cursor: pointer;
+
+    font: inherit;
+
+    font-weight: 600;
+
+    background: #17324d;
+
+    color: #ffffff;
+
+    transition:
+        opacity .2s ease,
+        transform .2s ease;
+
+}
+
+
+
+.employee-view-btn:hover {
+
+    opacity: .9;
+
+    transform:
+        translateY(-1px);
+
+}
+
+
+
+/* ----------------------------------------------------------
+   EMPTY ATTENDANCE
+---------------------------------------------------------- */
+
+.attendance-empty {
+
+    color: #8a8f98;
+
+}
+
+
+
+/* ----------------------------------------------------------
+   MODAL
+---------------------------------------------------------- */
+
+.timesheet-modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 9999;
+
+    display: none;
+
+}
+
+
+
+.timesheet-modal.is-open {
+
+    display: block;
+
+}
+
+
+
+/* ----------------------------------------------------------
+   BACKDROP
+---------------------------------------------------------- */
+
+.timesheet-modal-backdrop {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        rgba(
+            10,
+            18,
+            28,
+            .62
+        );
+
+    backdrop-filter:
+        blur(3px);
+
+}
+
+
+
+/* ----------------------------------------------------------
+   MODAL CONTAINER
+---------------------------------------------------------- */
+
+.timesheet-modal-dialog {
+
+    position: relative;
+
+    width:
+        min(
+            1180px,
+            calc(100vw - 40px)
+        );
+
+    max-height:
+        calc(100vh - 50px);
+
+    margin:
+        25px auto;
+
+    overflow:
+        hidden;
+
+    border-radius:
+        18px;
+
+    background:
+        #ffffff;
+
+    box-shadow:
+        0 24px 70px
+        rgba(
+            0,
+            0,
+            0,
+            .25
+        );
+
+}
+
+
+
+/* ----------------------------------------------------------
+   MODAL HEADER
+---------------------------------------------------------- */
+
+.timesheet-modal-header {
+
+    display:
+        flex;
+
+    justify-content:
+        space-between;
+
+    align-items:
+        flex-start;
+
+    gap:
+        20px;
+
+    padding:
+        22px 25px 16px;
+
+    border-bottom:
+        1px solid
+        #e7e9ed;
+
+}
+
+
+
+.timesheet-modal-header h2 {
+
+    margin:
+        3px 0 9px;
+
+}
+
+
+
+.modal-kicker {
+
+    font-size:
+        11px;
+
+    font-weight:
+        800;
+
+    letter-spacing:
+        .08em;
+
+    color:
+        #7b818b;
+
+}
+
+
+
+/* ----------------------------------------------------------
+   PROFILE INFORMATION
+---------------------------------------------------------- */
+
+.timesheet-modal-header
+.profile-details {
+
+    display:
+        flex;
+
+    flex-wrap:
+        wrap;
+
+    gap:
+        14px 22px;
+
+}
+
+
+
+.timesheet-modal-header
+.profile-details span {
+
+    display:
+        inline-flex;
+
+    align-items:
+        center;
+
+    gap:
+        6px;
+
+}
+
+
+
+/* ----------------------------------------------------------
+   CLOSE BUTTON
+---------------------------------------------------------- */
+
+.timesheet-modal-close {
+
+    flex:
+        0 0 auto;
+
+    width:
+        40px;
+
+    height:
+        40px;
+
+    border:
+        0;
+
+    border-radius:
+        10px;
+
+    cursor:
+        pointer;
+
+    background:
+        #f1f3f5;
+
+    color:
+        #27313d;
+
+    font-size:
+        18px;
+
+}
+
+
+
+.timesheet-modal-close:hover {
+
+    background:
+        #e5e8ec;
+
+}
+
+
+
+/* ----------------------------------------------------------
+   MODAL WEEK
+---------------------------------------------------------- */
+
+.timesheet-modal-week {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        8px;
+
+    padding:
+        12px 25px;
+
+    background:
+        #f7f8fa;
+
+    color:
+        #555d67;
+
+    font-weight:
+        600;
+
+}
+
+
+
+/* ----------------------------------------------------------
+   MODAL TABLE
+---------------------------------------------------------- */
+
+.modal-table-wrapper {
+
+    max-height:
+        calc(100vh - 215px);
+
+    overflow:
+        auto;
+
+}
+
+
+
+.modal-table-wrapper
+.timesheet-table {
+
+    min-width:
+        900px;
+
+}
+
+
+
+/* ----------------------------------------------------------
+   MANAGER SCAN BUTTON
+---------------------------------------------------------- */
+
+.shared-timesheet
+.biometric-action {
+
+    cursor:
+        pointer;
+
+}
+
+
+
+.shared-timesheet
+.biometric-action:disabled {
+
+    cursor:
+        wait;
+
+    opacity:
+        .55;
+
+}
+
+
+
+/* ----------------------------------------------------------
+   MOBILE
+---------------------------------------------------------- */
+
+@media (
+    max-width: 800px
+) {
+
+    .timesheet-modal-dialog {
+
+        width:
+            calc(100vw - 20px);
+
+        margin:
+            10px auto;
+
+        max-height:
+            calc(100vh - 20px);
+
+    }
+
+
+
+    .timesheet-modal-header {
+
+        padding:
+            18px;
+
+    }
+
+
+
+    .timesheet-modal-week {
+
+        padding:
+            10px 18px;
+
+    }
+
+
+
+    .modal-table-wrapper {
+
+        max-height:
+            calc(100vh - 190px);
+
+    }
+
+}
+.employee-view-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    padding: 8px 14px;
+    min-width: 125px;
+
+    border: 1px solid #b30000;
+    border-radius: 8px;
+
+    background: linear-gradient(
+        180deg,
+        #ff4b4b 0%,
+        #e00000 45%,
+        #b50000 100%
+    );
+
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.35),
+        0 3px 7px rgba(150, 0, 0, 0.25);
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.employee-view-btn:hover {
+    background: linear-gradient(
+        180deg,
+        #ff5c5c 0%,
+        #ed0000 45%,
+        #a80000 100%
+    );
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.4),
+        0 5px 10px rgba(150, 0, 0, 0.35);
+}
+
+.employee-view-btn:active {
+    transform: translateY(1px);
+
+    box-shadow:
+        inset 0 2px 4px rgba(80, 0, 0, 0.25);
+}
+
+.employee-view-btn i {
+    font-size: 12px;
+}
+
+/* =====================================================
+   RAM-YUM-WMS TIMESHEET DARK MODE SUPPORT
+===================================================== */
+
+
+/* =====================================================
+   MAIN TIMESHEET CONTAINER
+===================================================== */
+
+.timesheet-page,
+.shared-timesheet {
+
+    color: var(--text-color);
+
+}
+
+
+/* =====================================================
+   TABLE CARD
+===================================================== */
+
+.timesheet-panel,
+.timesheet-card,
+.dashboard-panel {
+
+    background:
+        var(--card-bg, #ffffff);
+
+    color:
+        var(--text-color, #202020);
+
+    border:
+        1px solid
+        var(--border-color, #e5e5e5);
+
+}
+
+
+/* =====================================================
+   TABLE
+===================================================== */
+
+.timesheet-table {
+
+    background:
+        var(--card-bg, #ffffff);
+
+}
+
+
+.timesheet-table thead th {
+
+    background:
+        var(--table-header-bg, #f5f5f5);
+
+    color:
+        var(--text-color, #202020);
+
+}
+
+
+.timesheet-table tbody td {
+
+    color:
+        var(--text-color, #202020);
+
+    border-color:
+        var(--border-color, #e5e5e5);
+
+}
+
+
+.timesheet-table tbody tr:hover {
+
+    background:
+        rgba(255,0,0,0.05);
+
+}
+
+
+
+/* =====================================================
+   SEARCH BAR
+===================================================== */
+
+
+.timesheet-search input {
+
+    background:
+        var(--input-bg, #ffffff);
+
+    color:
+        var(--text-color);
+
+    border:
+        1px solid
+        var(--border-color);
+
+}
+
+
+.timesheet-search input::placeholder {
+
+    color:
+        var(--muted-text);
+
+}
+
+
+
+/* =====================================================
+   WEEK NAVIGATION
+===================================================== */
+
+
+.timesheet-week-control button {
+
+    background:
+        var(--card-bg);
+
+    color:
+        var(--text-color);
+
+    border-color:
+        var(--border-color);
+
+}
+
+
+.timesheet-week-control span {
+
+    color:
+        var(--text-color);
+
+}
+
+
+
+/* =====================================================
+   VIEW TIMESHEET BUTTON
+   GLOSSY RED
+===================================================== */
+
+
+.employee-view-btn {
+
+    background:
+        linear-gradient(
+            180deg,
+            #ff5555,
+            #d90000,
+            #a90000
+        );
+
+    color:white;
+
+    border:
+        1px solid #8d0000;
+
+}
+
+
+
+/* =====================================================
+   MODAL
+===================================================== */
+
+
+.timesheet-modal,
+.employee-timesheet-modal {
+
+
+    background:
+        var(--card-bg);
+
+
+    color:
+        var(--text-color);
+
+
+}
+
+
+.timesheet-modal-header {
+
+    background:
+        var(--card-bg);
+
+    border-bottom:
+        1px solid
+        var(--border-color);
+
+}
+
+
+.timesheet-modal-body {
+
+    background:
+        var(--card-bg);
+
+}
+
+
+
+/* =====================================================
+   DARK MODE OVERRIDE
+===================================================== */
+
+
+[data-theme="dark"] .timesheet-panel,
+[data-theme="dark"] .timesheet-card,
+[data-theme="dark"] .dashboard-panel {
+
+
+    background:
+        #171717;
+
+
+    border-color:
+        #333;
+
+
+}
+
+
+
+[data-theme="dark"] .timesheet-table {
+
+
+    background:
+        #171717;
+
+
+}
+
+
+
+[data-theme="dark"] .timesheet-table thead th {
+
+
+    background:
+        #222;
+
+
+    color:
+        #ffffff;
+
+
+}
+
+
+
+[data-theme="dark"] .timesheet-table tbody td {
+
+
+    color:
+        #eeeeee;
+
+
+    border-color:
+        #333;
+
+
+}
+
+
+
+[data-theme="dark"] .timesheet-search input {
+
+
+    background:
+        #202020;
+
+
+    color:
+        #ffffff;
+
+
+    border-color:
+        #444;
+
+
+}
+
+
+
+[data-theme="dark"] .timesheet-week-control button {
+
+
+    background:
+        #222;
+
+
+    color:
+        #ffffff;
+
+
+    border-color:
+        #444;
+
+
+}
+
+
+
+[data-theme="dark"] .employee-view-btn {
+
+
+    box-shadow:
+
+        inset 0 1px 0 rgba(255,255,255,.25),
+
+        0 4px 10px rgba(0,0,0,.5);
+
+
+}
+
+/* =====================================================
+   DARK MODE - TRANSPARENT HOVER
+===================================================== */
+
+[data-theme="dark"] .timesheet-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+[data-theme="dark"] .timesheet-week-control button:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+[data-theme="dark"] .employee-view-btn:hover {
+    background: linear-gradient(
+        180deg,
+        #ff5555,
+        #d90000,
+        #a90000
+    );
+
+    color: #ffffff;
+}
+
+/* =====================================================
+   RAM-YUM WMS TIMESHEET DARK APPEARANCE FIX
+===================================================== */
+
+
+/* ===============================
+   EMPLOYEE LIST HOVER
+================================ */
+
+[data-theme="dark"] .employee-list-table tbody tr:hover {
+
+    background:
+        rgba(255,255,255,0.04) !important;
+
+}
+
+
+[data-theme="dark"] .employee-list-table tbody tr:hover td {
+
+    background:
+        transparent !important;
+
+    color:
+        #ffffff !important;
+
+}
+
+
+
+/* ===============================
+   TIMESHEET MODAL
+================================ */
+
+
+[data-theme="dark"] .timesheet-modal,
+[data-theme="dark"] .employee-timesheet-modal {
+
+    background:
+        #171717 !important;
+
+    color:
+        #ffffff !important;
+
+}
+
+
+/* Modal header */
+
+[data-theme="dark"] .timesheet-modal-header {
+
+    background:
+        #171717 !important;
+
+    border-bottom:
+        1px solid rgba(255,255,255,.12) !important;
+
+}
+
+
+/* Employee name */
+
+[data-theme="dark"] 
+.timesheet-modal-header h2,
+[data-theme="dark"] 
+.timesheet-modal-header h3 {
+
+    color:
+        #ffffff !important;
+
+}
+
+
+/* Small details */
+
+[data-theme="dark"]
+.timesheet-modal-header span,
+[data-theme="dark"]
+.timesheet-modal-header p {
+
+    color:
+        #cfcfcf !important;
+
+}
+
+
+
+/* ===============================
+   MODAL DATE BAR
+================================ */
+
+
+[data-theme="dark"] .timesheet-modal-date {
+
+    background:
+        #202020 !important;
+
+    color:
+        #eeeeee !important;
+
+    border-bottom:
+        1px solid rgba(255,255,255,.12);
+
+}
+
+
+
+/* ===============================
+   CLOSE BUTTON
+================================ */
+
+
+[data-theme="dark"] .timesheet-modal-close {
+
+    background:
+        rgba(255,255,255,.08) !important;
+
+    color:
+        #ffffff !important;
+
+}
+
+
+[data-theme="dark"] .timesheet-modal-close:hover {
+
+    background:
+        rgba(255,255,255,.15) !important;
+
+}
+
+
+
+/* ===============================
+   EMPTY TIME BUTTONS (--)
+================================ */
+
+
+[data-theme="dark"] .biometric-action {
+
+    background:
+        rgba(255,255,255,.04) !important;
+
+    border:
+        1px solid rgba(255,255,255,.25) !important;
+
+    color:
+        #ffffff !important;
+
+}
+
+
+[data-theme="dark"] .biometric-action:hover {
+
+    background:
+        rgba(255,255,255,.08) !important;
+
+    border-color:
+        #ff3b30 !important;
+
+}
+
+
+
+/* ===============================
+   TABLE HOVER
+================================ */
+
+
+[data-theme="dark"] 
+.employee-timesheet-table tbody tr:hover td {
+
+    background:
+        rgba(255,255,255,.04) !important;
+
+    color:
+        #ffffff !important;
+
+}
+
+
+
+/* ===============================
+   SEARCH / INPUTS
+================================ */
+
+
+[data-theme="dark"] input {
+
+    background:
+        #202020 !important;
+
+    color:
+        #ffffff !important;
+
+    border-color:
+        rgba(255,255,255,.18) !important;
+
+}
+
+
+[data-theme="dark"] input::placeholder {
+
+    color:
+        rgba(255,255,255,.45) !important;
+
+}
+
+
+/* Employee List header and filters */
+.employee-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.employee-list-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.employee-list-title h2 {
+    margin: 0;
+}
+
+.employee-list-tools {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-width: 260px;
+}
+
+.employee-search-control {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex: 1 1 240px;
+    max-width: 340px;
+    min-width: 200px;
+    padding: 0 12px;
+    min-height: 42px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #fff;
+    color: #64748b;
+    box-sizing: border-box;
+}
+
+.employee-search-control:focus-within {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgb(37 99 235 / 12%);
+}
+
+.employee-search-control input {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #111827;
+    font: inherit;
+}
+
+.employee-search-control input::placeholder {
+    color: #9ca3af;
+}
+
+.employee-filter-select {
+    min-height: 42px;
+    min-width: 145px;
+    max-width: 210px;
+    padding: 9px 32px 9px 11px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background-color: #fff;
+    color: #111827;
+    font: inherit;
+    cursor: pointer;
+}
+
+.employee-filter-select:focus {
+    outline: 0;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgb(37 99 235 / 12%);
+}
+
+@media (max-width: 900px) {
+    .employee-list-header {
+        align-items: stretch;
+    }
+
+    .employee-list-tools {
+        flex-basis: 100%;
+        justify-content: flex-start;
+    }
+
+    .employee-search-control {
+        max-width: none;
+    }
+
+    .employee-filter-select {
+        flex: 1 1 145px;
+        max-width: none;
+    }
+}
+
+@media (max-width: 520px) {
+    .employee-list-tools {
+        min-width: 0;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .employee-search-control,
+    .employee-filter-select {
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+    }
+}
+/* ==========================================================
+   RAM-YUM WMS
+   RESPONSIVE TIMESHEET HORIZONTAL SCROLL
+========================================================== */
+
+/* Prevent the timesheet section from expanding the page width */
+.shared-timesheet {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* Main timesheet container */
+.shared-timesheet .timesheet-container {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* Scrollable wrapper around the tables */
+.shared-timesheet .timesheet-table-wrapper {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+}
+
+/* Keep the table wide enough to scroll instead of compressing */
+.shared-timesheet .timesheet-table-wrapper .timesheet-table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+/* Employee list table */
+.shared-timesheet .employee-list-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+}
+
+/* Make sure the employee list table has a scrollable parent */
+.shared-timesheet .employee-list-table {
+    display: table;
+}
+
+/* Keep table content readable */
+.shared-timesheet .timesheet-table th,
+.shared-timesheet .timesheet-table td,
+.shared-timesheet .employee-list-table th,
+.shared-timesheet .employee-list-table td {
+    white-space: nowrap;
+}
+
+/* Allow long employee names to remain readable without breaking layout */
+.shared-timesheet .employee-list-table td:nth-child(2) {
+    min-width: 170px;
+}
+
+/* Do not let the main page overflow horizontally */
+@media (max-width: 768px) {
+    .shared-timesheet {
+        overflow-x: hidden;
+    }
+
+    .shared-timesheet .timesheet-container {
+        padding: 15px;
+        overflow: hidden;
+    }
+
+    .shared-timesheet .timesheet-table-wrapper {
+        overflow-x: auto !important;
+        overflow-y: hidden;
+        width: 100%;
+        max-width: 100%;
+        border-radius: 12px;
+        scrollbar-width: thin;
+    }
+
+    .shared-timesheet .timesheet-table-wrapper .timesheet-table {
+        min-width: 900px;
+    }
+
+    .shared-timesheet .employee-list-table {
+        min-width: 850px;
+    }
+}
+
+/* Smaller mobile screens */
+@media (max-width: 480px) {
+    .shared-timesheet .timesheet-container {
+        padding: 10px;
+        border-radius: 14px;
+    }
+
+    .shared-timesheet .timesheet-table th,
+    .shared-timesheet .timesheet-table td {
+        padding: 12px;
+    }
+
+    .shared-timesheet .timesheet-table-wrapper {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* Modal table: preserve its own horizontal scrolling */
+.shared-timesheet .modal-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto !important;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.shared-timesheet .modal-table-wrapper .timesheet-table {
+    min-width: 900px;
+}

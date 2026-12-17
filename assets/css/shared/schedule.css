@@ -1,0 +1,3251 @@
+/* ==========================================================
+   RAM-YUM WMS
+   SHARED SCHEDULE MANAGEMENT
+
+   FINAL FIXED CSS
+
+   PART 1/4
+
+   THEME
+   LAYOUT
+   HEADER
+   TOOLBAR
+========================================================== */
+
+
+
+
+
+/* ==========================================================
+   THEME VARIABLES
+========================================================== */
+
+
+:root{
+
+    --schedule-bg:#f4f4f4;
+
+    --schedule-table-bg:#ffffff;
+
+    --schedule-card-bg:#ffffff;
+
+    --schedule-text:#202020;
+
+    --schedule-muted:#666;
+
+    --schedule-border:rgba(0,0,0,.15);
+
+    --schedule-hover:rgba(0,0,0,.05);
+
+}
+
+
+
+body.dark-mode{
+
+
+    --schedule-bg:#101010;
+
+    --schedule-table-bg:#151515;
+
+    --schedule-card-bg:#ffffff;
+
+    --schedule-text:#ffffff;
+
+    --schedule-muted:#bbbbbb;
+
+    --schedule-border:rgba(255,255,255,.18);
+
+    --schedule-hover:rgba(255,255,255,.08);
+
+
+}
+
+
+
+/* ==========================================================
+   MAIN WRAPPER
+========================================================== */
+
+
+.shared-schedule{
+
+
+    width:100%;
+
+
+    display:flex;
+
+
+    flex-direction:column;
+
+
+    gap:16px;
+
+
+    color:
+
+    var(--schedule-text);
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================================
+   PAGE HEADER
+========================================================== */
+
+
+.schedule-page-header{
+
+
+    width:100%;
+
+
+    display:flex;
+
+
+    justify-content:space-between;
+
+
+    align-items:center;
+
+
+    gap:20px;
+
+
+}
+
+
+
+
+
+
+
+.page-kicker{
+
+
+    font-size:11px;
+
+
+    letter-spacing:2px;
+
+
+    font-weight:900;
+
+
+    opacity:.65;
+
+
+}
+
+
+
+
+
+
+
+.schedule-page-header h1{
+
+
+    margin:6px 0;
+
+
+    font-size:28px;
+
+
+    font-weight:900;
+
+
+    color:
+
+    var(--schedule-text);
+
+
+}
+
+
+
+
+
+
+
+.schedule-page-header p{
+
+
+    margin:0;
+
+
+    font-size:14px;
+
+
+    opacity:.75;
+
+
+    color:
+
+    var(--schedule-text);
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================================
+   WEEK CONTROL
+========================================================== */
+
+
+.schedule-week-control{
+
+
+    display:flex;
+
+
+    align-items:center;
+
+
+    gap:12px;
+
+
+}
+
+
+
+
+
+
+
+.schedule-week-control button{
+
+
+    width:38px;
+
+
+    height:38px;
+
+
+    border:none;
+
+
+    border-radius:10px;
+
+
+    background:
+
+    var(--schedule-card);
+
+
+    color:
+
+    var(--schedule-text);
+
+
+    border:
+
+    1px solid var(--schedule-border);
+
+
+    cursor:pointer;
+
+
+    display:flex;
+
+
+    align-items:center;
+
+
+    justify-content:center;
+
+
+    transition:.2s ease;
+
+
+}
+
+
+
+
+
+
+
+.schedule-week-control button:hover{
+
+
+    background:
+
+    var(--schedule-hover);
+
+
+    transform:translateY(-2px);
+
+
+}
+
+
+
+
+
+
+
+#scheduleWeekLabel{
+
+
+    min-width:160px;
+
+
+    text-align:center;
+
+
+    font-size:14px;
+
+
+    font-weight:900;
+
+
+    color:
+
+    var(--schedule-text);
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================================
+   TOOLBAR
+========================================================== */
+
+
+.schedule-toolbar{
+
+
+    width:100%;
+
+
+    display:flex;
+
+
+    justify-content:space-between;
+
+
+    align-items:center;
+
+
+    gap:15px;
+
+
+    padding:14px;
+
+
+    border-radius:16px;
+
+
+    background:
+
+    var(--schedule-card);
+
+
+    border:
+
+    1px solid var(--schedule-border);
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================================
+   BRANCH FILTER
+========================================================== */
+
+
+.branch-filter{
+
+
+    display:flex;
+
+
+    align-items:center;
+
+
+    gap:10px;
+
+
+}
+
+
+
+
+
+
+
+.branch-filter label{
+
+
+    font-size:12px;
+
+
+    font-weight:800;
+
+
+}
+
+
+
+
+
+
+
+.branch-filter select{
+
+
+    height:38px;
+
+
+    min-width:180px;
+
+
+    padding:0 12px;
+
+
+    border-radius:10px;
+
+
+    border:
+
+    1px solid var(--schedule-border);
+
+
+    background:
+
+    var(--schedule-card);
+
+
+    color:
+
+    var(--schedule-text);
+
+
+    cursor:pointer;
+
+
+}
+
+
+
+
+
+
+
+.branch-filter select option{
+
+
+    background:
+
+    var(--schedule-card);
+
+
+    color:
+
+    var(--schedule-text);
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================================
+   ACTION BUTTONS
+========================================================== */
+
+
+.schedule-actions{
+
+
+    display:flex;
+
+
+    gap:10px;
+
+
+    align-items:center;
+
+
+}
+
+
+
+
+
+
+
+.ai-generate-btn,
+.save-schedule-btn{
+
+
+    height:38px;
+
+
+    padding:0 16px;
+
+
+    border:none;
+
+
+    border-radius:10px;
+
+
+    display:flex;
+
+
+    align-items:center;
+
+
+    gap:8px;
+
+
+    cursor:pointer;
+
+
+    font-size:12px;
+
+
+    font-weight:900;
+
+
+    background:
+
+    var(--schedule-button);
+
+
+    color:
+
+    var(--schedule-text);
+
+
+    border:
+
+    1px solid var(--schedule-border);
+
+
+    transition:.2s ease;
+
+
+}
+
+
+
+
+
+
+
+.ai-generate-btn:hover,
+.save-schedule-btn:hover{
+
+
+    background:
+
+    var(--schedule-hover);
+
+
+    transform:translateY(-2px);
+
+
+}
+
+
+
+
+
+
+
+
+/* ==========================================================
+   SHIFT FILTER
+========================================================== */
+
+
+.shift-filter-container{
+
+
+    display:flex;
+
+
+    gap:10px;
+
+
+    flex-wrap:wrap;
+
+
+}
+
+
+
+
+
+
+
+.shift-filter{
+
+
+    height:32px;
+
+
+    padding:0 18px;
+
+
+    border-radius:20px;
+
+
+    border:
+
+    1px solid var(--schedule-border);
+
+
+    cursor:pointer;
+
+
+    background:
+
+    var(--schedule-card);
+
+
+    color:
+
+    var(--schedule-text);
+
+
+    font-weight:800;
+
+
+    font-size:12px;
+
+
+    transition:.2s ease;
+
+
+}
+
+
+
+
+
+
+
+.shift-filter:hover{
+
+
+    background:
+
+    var(--schedule-hover);
+
+
+}
+
+
+
+
+
+
+
+.shift-filter.active{
+
+
+    font-weight:900;
+
+
+    border-color:
+
+    var(--schedule-text);
+
+
+}
+
+
+
+
+
+/* ==========================================================
+   END PART 1/4
+========================================================== */
+
+/* ==========================================================
+   PART 2/4
+
+   TABLE
+   CELLS
+   SCHEDULE CARD
+   LEAVE
+========================================================== */
+
+
+
+
+
+
+
+/* ==========================================================
+   TABLE CONTAINER
+========================================================== */
+
+
+.schedule-table-container{
+
+
+    width:100%;
+
+
+    max-height:650px;
+
+
+    overflow-y:auto;
+
+
+    overflow-x:auto;
+
+
+    border-radius:16px;
+
+
+    background:
+
+    var(--schedule-card);
+
+
+    border:
+
+    1px solid var(--schedule-border);
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================================
+   TABLE
+========================================================== */
+
+
+.schedule-table{
+
+
+    width:100%;
+
+
+    table-layout:fixed;
+
+
+    border-collapse:collapse;
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================================
+   HEADER
+========================================================== */
+
+
+.schedule-table th{
+
+
+    height:45px;
+
+
+    position:sticky;
+
+
+    top:0;
+
+
+    z-index:20;
+
+
+    background:
+
+    var(--schedule-card);
+
+
+    color:
+
+    var(--schedule-text);
+
+
+    font-size:11px;
+
+
+    font-weight:900;
+
+
+    text-align:center;
+
+
+    border:
+
+    1px solid var(--schedule-border);
+
+
+}
+
+
+
+
+
+
+
+.schedule-table th span{
+
+
+    display:block;
+
+
+    margin-top:3px;
+
+
+    font-size:10px;
+
+
+    opacity:.65;
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================================
+   ALL TABLE CELLS
+
+   IMPORTANT:
+   EVEN EMPTY CELLS KEEP DIVIDERS
+========================================================== */
+
+
+.schedule-table td{
+
+
+    height:64px;
+
+
+    padding:0;
+
+
+    text-align:center;
+
+
+    vertical-align:middle;
+
+
+    border:
+
+    1px solid var(--schedule-border);
+
+
+    background:
+
+    var(--schedule-card);
+
+
+    color:
+
+    var(--schedule-text);
+
+
+}
+
+
+
+
+
+
+
+.schedule-table tr:hover td{
+
+
+    background:
+
+    var(--schedule-hover);
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================================
+   EMPLOYEE COLUMN
+========================================================== */
+
+
+.employee-column,
+.employee-cell{
+
+
+    width:150px;
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================================
+   SCHEDULE CELL
+========================================================== */
+
+
+.schedule-cell{
+
+
+    position:relative;
+
+
+    cursor:pointer;
+
+
+    transition:.2s ease;
+
+
+    overflow:visible;
+
+
+}
+
+
+
+
+
+
+
+.schedule-cell:hover{
+
+
+    background:
+
+    var(--schedule-hover);
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================================
+   SCHEDULE CARD
+========================================================== */
+
+
+.schedule-card{
+
+
+    width:90%;
+
+
+    min-height:44px;
+
+
+    margin:auto;
+
+
+    border-radius:10px;
+
+
+    display:flex;
+
+
+    flex-direction:column;
+
+
+    justify-content:center;
+
+
+    align-items:center;
+
+
+    gap:3px;
+
+
+    background:
+
+    var(--schedule-card);
+
+
+    color:
+
+    var(--schedule-text);
+
+
+    border:
+
+    1px solid var(--schedule-border);
+
+
+    box-shadow:
+
+    0 4px 12px rgba(0,0,0,.08);
+
+
+    cursor:pointer;
+
+
+    transition:.2s ease;
+
+
+}
+
+
+
+
+
+
+
+.schedule-card:hover{
+
+
+    transform:
+
+    translateY(-2px);
+
+
+    box-shadow:
+
+    0 8px 18px rgba(0,0,0,.15);
+
+
+}
+
+
+
+
+
+
+
+.shift-name{
+
+
+    font-size:11px;
+
+
+    font-weight:900;
+
+
+    letter-spacing:.5px;
+
+
+}
+
+
+
+
+
+
+
+.schedule-time{
+
+
+    font-size:10px;
+
+
+    opacity:.75;
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================================
+   EDITED SCHEDULE
+========================================================== */
+
+
+.schedule-card.edited{
+
+
+    outline:
+
+    2px solid rgba(70,150,255,.55);
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================================
+   EMPTY WARNING
+========================================================== */
+
+
+.no-schedule-warning{
+
+
+    height:120px;
+
+
+    text-align:center;
+
+
+    vertical-align:middle;
+
+
+    font-size:13px;
+
+
+    opacity:.7;
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================================
+   LEAVE CELL
+========================================================== */
+
+
+.schedule-cell.leave{
+
+
+    background:
+
+    rgba(255,80,80,.08);
+
+
+}
+
+
+
+
+
+
+
+.leave-card{
+
+
+    width:90%;
+
+
+    min-height:44px;
+
+
+    margin:auto;
+
+
+    display:flex;
+
+
+    flex-direction:column;
+
+
+    justify-content:center;
+
+
+    align-items:center;
+
+
+    gap:3px;
+
+
+    border-radius:10px;
+
+
+    background:
+
+    rgba(255,80,80,.12);
+
+
+    color:
+
+    var(--schedule-text);
+
+
+    border:
+
+    1px solid rgba(255,80,80,.35);
+
+
+}
+
+
+
+
+
+
+
+.leave-card i{
+
+
+    font-size:14px;
+
+
+}
+
+
+
+
+
+
+
+.leave-card span{
+
+
+    font-size:11px;
+
+
+    font-weight:900;
+
+
+}
+
+
+
+
+
+
+
+.leave-card small{
+
+
+    font-size:9px;
+
+
+    opacity:.7;
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================================
+   SCROLLBAR
+========================================================== */
+
+
+.schedule-table-container::-webkit-scrollbar{
+
+
+    width:8px;
+
+
+    height:8px;
+
+
+}
+
+
+
+.schedule-table-container::-webkit-scrollbar-thumb{
+
+
+    border-radius:10px;
+
+
+    background:
+
+    rgba(128,128,128,.35);
+
+
+}
+
+
+
+
+
+
+
+/* ==========================================================
+   END PART 2/4
+========================================================== */
+
+/* ==========================================================
+   PART 3/4
+
+   EMPLOYEE LOGO
+   HOVER INFORMATION
+   RELIEVER SELECTOR
+========================================================== */
+
+
+
+
+
+
+
+/* ==========================================================
+   EMPLOYEE CELL
+========================================================== */
+
+
+.employee-cell{
+
+
+    position:relative;
+
+
+    overflow:visible;
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================================
+   EMPLOYEE LOGO WRAPPER
+========================================================== */
+
+
+.employee-logo-wrapper{
+
+
+    width:100%;
+
+
+    height:62px;
+
+
+    display:flex;
+
+
+    justify-content:center;
+
+
+    align-items:center;
+
+
+    position:relative;
+
+
+    cursor:pointer;
+
+
+    overflow:visible;
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================================
+   EMPLOYEE LOGO
+========================================================== */
+
+
+.employee-logo{
+
+
+    width:38px;
+
+
+    height:38px;
+
+
+    border-radius:50%;
+
+
+    display:flex;
+
+
+    justify-content:center;
+
+
+    align-items:center;
+
+
+    background:
+
+    var(--schedule-card);
+
+
+    color:
+
+    var(--schedule-text);
+
+
+    border:
+
+    2px solid var(--schedule-border);
+
+
+    font-size:12px;
+
+
+    font-weight:900;
+
+
+    transition:.25s ease;
+
+
+    z-index:5;
+
+
+}
+
+
+
+
+
+
+
+.employee-logo-wrapper:hover
+.employee-logo{
+
+
+    transform:scale(1.12);
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================================
+   EMPLOYEE INFO
+
+   HIDDEN DEFAULT
+========================================================== */
+
+
+.employee-info{
+
+
+    position:absolute;
+
+
+    left:50%;
+
+
+    top:50%;
+
+
+    transform:
+
+    translate(25px,-50%);
+
+
+
+    display:flex;
+
+
+    flex-direction:row;
+
+
+    align-items:center;
+
+
+    gap:6px;
+
+
+    white-space:nowrap;
+
+
+    padding:7px 12px;
+
+
+    border-radius:10px;
+
+
+
+    background:
+
+    var(--schedule-card);
+
+
+
+    color:
+
+    var(--schedule-text);
+
+
+
+    border:
+
+    1px solid var(--schedule-border);
+
+
+
+    box-shadow:
+
+    0 10px 25px rgba(0,0,0,.20);
+
+
+
+    opacity:0;
+
+
+    visibility:hidden;
+
+
+    pointer-events:none;
+
+
+    transition:.2s ease;
+
+
+    z-index:500;
+
+
+}
+
+
+
+
+
+
+
+.employee-logo-wrapper:hover
+.employee-info{
+
+
+    opacity:1;
+
+
+    visibility:visible;
+
+
+    transform:
+
+    translate(35px,-50%);
+
+
+}
+
+
+
+
+
+
+
+.employee-info span{
+
+
+    font-size:11px;
+
+
+    font-weight:900;
+
+
+}
+
+
+
+
+
+
+
+.employee-info small{
+
+
+    font-size:11px;
+
+
+    opacity:.7;
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================================
+   RELIEVER FLOATING PANEL
+========================================================== */
+
+
+.reliever-panel{
+
+
+    position:fixed;
+
+
+    width:190px;
+
+
+    padding:8px;
+
+
+
+    background:white;
+
+
+
+    color:
+
+    var(--schedule-text);
+
+
+
+    border:
+
+    1px solid var(--schedule-border);
+
+
+
+    border-radius:12px;
+
+
+
+    box-shadow:
+
+    0 15px 35px rgba(0,0,0,.25);
+
+
+
+    z-index:99999;
+
+
+    overflow:hidden;
+
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================================
+   RELIEVER TITLE
+========================================================== */
+
+
+.reliever-panel .selector-title{
+
+
+    padding:8px 10px;
+
+
+    font-size:12px;
+
+
+    font-weight:900;
+
+
+    border-bottom:
+
+    1px solid var(--schedule-border);
+
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================================
+   RELIEVER BUTTON
+========================================================== */
+
+
+.reliever-panel button{
+
+
+    width:100%;
+
+
+    height:34px;
+
+
+    display:flex;
+
+
+    align-items:center;
+
+
+    gap:8px;
+
+
+    padding:0 10px;
+
+
+    border:none;
+
+
+    border-radius:8px;
+
+
+    background:transparent;
+
+
+    color:
+
+    var(--schedule-text);
+
+
+
+    cursor:pointer;
+
+
+    font-size:12px;
+
+
+    text-align:left;
+
+
+    transition:.2s ease;
+
+
+}
+
+
+
+
+
+
+
+.reliever-panel button:hover{
+
+
+    background:
+
+    var(--schedule-hover);
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================================
+   RELIEVER ACTIVE STATE
+========================================================== */
+
+
+.employee-logo-wrapper.has-reliever
+.employee-logo{
+
+
+    border-color:
+
+    rgba(70,150,255,.8);
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================================
+   RELIEVER MINI DISPLAY
+
+   FOR 2 RELIEVERS
+========================================================== */
+
+
+.reliever-group{
+
+
+    position:absolute;
+
+
+    bottom:-6px;
+
+
+    right:20px;
+
+
+    display:flex;
+
+
+    gap:2px;
+
+
+}
+
+
+
+
+
+
+
+.reliever-circle{
+
+
+    width:16px;
+
+
+    height:16px;
+
+
+    border-radius:50%;
+
+
+    background:
+
+    var(--schedule-card);
+
+
+    border:
+
+    1px solid var(--schedule-border);
+
+
+    font-size:7px;
+
+
+    display:flex;
+
+
+    justify-content:center;
+
+
+    align-items:center;
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================================
+   END PART 3/4
+========================================================== */
+
+/* ==========================================================
+   PART 4/4
+
+   SHIFT SELECTOR
+   TIME SELECTOR
+   THEME FIX
+   RESPONSIVE
+========================================================== */
+
+
+
+
+
+
+
+
+/* ==========================================================
+   SHIFT + TIME POPUP
+========================================================== */
+
+
+.schedule-popup-panel{
+
+
+    position:fixed;
+
+
+    min-width:190px;
+
+
+    padding:8px;
+
+
+
+    background:
+
+    var(--schedule-card);
+
+
+
+    color:
+
+    var(--schedule-text);
+
+
+
+    border:
+
+    1px solid var(--schedule-border);
+
+
+
+    border-radius:12px;
+
+
+
+    box-shadow:
+
+    0 15px 35px rgba(0,0,0,.25);
+
+
+
+    z-index:99999;
+
+
+
+    overflow:hidden;
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================================
+   SELECTOR TITLE
+========================================================== */
+
+
+.selector-title{
+
+
+    padding:8px 10px;
+
+
+    font-size:12px;
+
+
+    font-weight:900;
+
+
+
+    color:
+
+    var(--schedule-text);
+
+
+
+    border-bottom:
+
+    1px solid var(--schedule-border);
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================================
+   SELECTOR BUTTONS
+========================================================== */
+
+
+.schedule-popup-panel button{
+
+
+    width:100%;
+
+
+    height:36px;
+
+
+    display:flex;
+
+
+    align-items:center;
+
+
+    padding:0 12px;
+
+
+    border:none;
+
+
+    border-radius:8px;
+
+
+    background:transparent;
+
+
+    color:
+
+    var(--schedule-text);
+
+
+
+    cursor:pointer;
+
+
+    font-size:12px;
+
+
+    font-weight:700;
+
+
+    text-align:left;
+
+
+    transition:.2s ease;
+
+
+}
+
+
+
+
+
+
+
+.schedule-popup-panel button:hover{
+
+
+    background:
+
+    var(--schedule-hover);
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================================
+   CUSTOM TIME FORM
+========================================================== */
+
+
+#customTimeForm{
+
+
+    display:none;
+
+
+    flex-direction:column;
+
+
+    gap:8px;
+
+
+    padding:10px;
+
+
+}
+
+
+
+
+
+
+
+#customTimeForm label{
+
+
+    font-size:11px;
+
+
+    font-weight:900;
+
+
+    color:
+
+    var(--schedule-text);
+
+
+}
+
+
+
+
+
+
+
+#customTimeForm input{
+
+
+    width:100%;
+
+
+    height:36px;
+
+
+    border-radius:8px;
+
+
+    padding:0 10px;
+
+
+    background:
+
+    var(--schedule-card);
+
+
+
+    color:
+
+    var(--schedule-text);
+
+
+
+    border:
+
+    1px solid var(--schedule-border);
+
+
+}
+
+
+
+
+
+
+
+#customTimeForm button{
+
+
+    justify-content:center;
+
+
+    background:
+
+    var(--schedule-button);
+
+
+
+    color:
+
+    var(--schedule-text);
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================================
+   POPUP ANIMATION
+========================================================== */
+
+
+.schedule-popup-panel,
+.reliever-panel{
+
+
+    animation:
+
+    schedulePopup .18s ease;
+
+
+}
+
+
+
+
+
+
+
+@keyframes schedulePopup{
+
+
+from{
+
+
+    opacity:0;
+
+
+    transform:
+
+    translateY(-8px);
+
+
+}
+
+
+
+to{
+
+
+    opacity:1;
+
+
+    transform:
+
+    translateY(0);
+
+
+}
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================================
+   DARK MODE FORCE FIX
+
+   PREVENT TRANSPARENT POPUPS
+========================================================== */
+
+
+body.dark-mode
+.schedule-popup-panel,
+body.dark-mode
+.reliever-panel{
+
+
+    background:
+
+    var(--schedule-card);
+
+
+
+    color:
+
+    var(--schedule-text);
+
+
+
+    border-color:
+
+    var(--schedule-border);
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================================
+   LIGHT MODE FORCE FIX
+========================================================== */
+
+
+body:not(.dark-mode)
+.schedule-popup-panel,
+body:not(.dark-mode)
+.reliever-panel{
+
+
+    background:
+
+    var(--schedule-card);
+
+
+
+    color:
+
+    var(--schedule-text);
+
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+
+@media(max-width:1100px)
+{
+
+
+.schedule-page-header{
+
+
+    flex-direction:column;
+
+
+    align-items:flex-start;
+
+
+}
+
+
+
+.schedule-toolbar{
+
+
+    flex-direction:column;
+
+
+    align-items:flex-start;
+
+
+}
+
+
+
+.employee-column,
+.employee-cell{
+
+
+    width:120px;
+
+
+}
+
+
+
+.employee-logo{
+
+
+    width:34px;
+
+
+    height:34px;
+
+
+}
+
+
+}
+
+
+
+
+
+
+
+
+
+@media(max-width:700px)
+{
+
+
+.schedule-actions{
+
+
+    width:100%;
+
+
+    flex-wrap:wrap;
+
+
+}
+
+
+
+.schedule-week-control{
+
+
+    width:100%;
+
+
+    justify-content:center;
+
+
+}
+
+
+
+.schedule-table-container{
+
+
+    max-height:500px;
+
+
+}
+
+
+
+.employee-info{
+
+
+    display:none;
+
+
+}
+
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================================
+   FINAL BORDER + BUTTON CLEANUP
+========================================================== */
+
+
+.schedule-table th,
+.schedule-table td{
+
+
+    border-color:
+
+    var(--schedule-border);
+
+
+}
+
+
+
+
+
+button{
+
+
+    user-select:none;
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================================
+   END COMPLETE SCHEDULE CSS
+========================================================== */
+
+
+/* ==========================================================
+   RAM-YUM SCHEDULE OVERRIDE FIX
+   ONLY FIXES:
+   - Remove Generate Schedule white box
+   - Dark table background
+   - White schedule features/cards
+   - Fix title + week text in dark mode
+========================================================== */
+
+
+/* REMOVE GENERATE SCHEDULE WHITE CONTAINER */
+
+.schedule-toolbar{
+
+    background:transparent !important;
+
+    border:none !important;
+
+    padding:0 !important;
+
+}
+
+
+
+/* ==========================================================
+   DARK MODE TEXT FIX
+========================================================== */
+
+
+body.dark-mode .schedule-page-header h1,
+body.dark-mode .schedule-page-header p,
+body.dark-mode .page-kicker,
+body.dark-mode #scheduleWeekLabel{
+
+    color:#ffffff !important;
+
+}
+
+
+
+body.dark-mode .schedule-week-control button{
+
+    color:#ffffff !important;
+
+    background:#1b1b1f !important;
+
+    border-color:rgba(255,255,255,.15) !important;
+
+}
+
+
+
+/* ==========================================================
+   DARK MODE TABLE
+   BLACK TABLE BACKGROUND
+========================================================== */
+
+
+body.dark-mode .schedule-table-container{
+
+    background:#0f0f12 !important;
+
+    border-color:rgba(255,255,255,.15) !important;
+
+}
+
+
+
+body.dark-mode .schedule-table th,
+body.dark-mode .schedule-table td{
+
+
+    background:#111113 !important;
+
+    color:#ffffff !important;
+
+    border-color:rgba(255,255,255,.18) !important;
+
+
+}
+
+
+
+/* ==========================================================
+   KEEP FEATURES/CARDS WHITE
+========================================================== */
+
+
+body.dark-mode .schedule-card{
+
+
+    background:#ffffff !important;
+
+
+    color:#222222 !important;
+
+
+    border-color:rgba(0,0,0,.15) !important;
+
+
+}
+
+
+
+body.dark-mode .schedule-card .schedule-time{
+
+
+    color:#555 !important;
+
+
+}
+
+
+
+/* EMPLOYEE LOGO */
+
+
+body.dark-mode .employee-logo{
+
+
+    background:#ffffff !important;
+
+
+    color:#222 !important;
+
+
+}
+
+
+
+
+
+
+/* ==========================================================
+   SELECTORS ONLY
+========================================================== */
+
+
+body.dark-mode .schedule-popup-panel,
+body.dark-mode .reliever-panel{
+
+
+    background:#17171b !important;
+
+
+    color:#ffffff !important;
+
+
+    border-color:rgba(255,255,255,.15) !important;
+
+
+}
+
+
+
+body.dark-mode .schedule-popup-panel button,
+body.dark-mode .reliever-panel button{
+
+
+    color:#ffffff !important;
+
+
+}
+
+
+
+body.dark-mode .schedule-popup-panel button:hover,
+body.dark-mode .reliever-panel button:hover{
+
+
+    background:rgba(255,255,255,.10) !important;
+
+
+}
+
+/* ==========================================================
+   RAM-YUM SCHEDULE DARK MODE FINAL OVERRIDE
+   DO NOT REPLACE EXISTING CSS
+========================================================== */
+
+
+/* REMOVE WHITE GENERATE CONTAINER */
+
+.schedule-toolbar{
+
+    background:transparent !important;
+
+    border:none !important;
+
+    padding:0 !important;
+
+}
+
+
+
+/* ==========================================================
+   DARK MODE PAGE TEXT
+========================================================== */
+
+
+[data-theme="dark"] .shared-schedule,
+[data-theme="dark"] .shared-schedule h1,
+[data-theme="dark"] .shared-schedule p,
+[data-theme="dark"] .page-kicker,
+[data-theme="dark"] #scheduleWeekLabel{
+
+
+    color:#ffffff !important;
+
+
+}
+
+
+
+
+/* ==========================================================
+   WEEK BUTTONS
+========================================================== */
+
+
+[data-theme="dark"] .schedule-week-control button{
+
+
+    background:#232323 !important;
+
+
+    color:#ffffff !important;
+
+
+    border-color:
+
+    rgba(255,255,255,.15) !important;
+
+
+}
+
+
+
+
+
+
+
+/* ==========================================================
+   TABLE BACKGROUND BLACK
+========================================================== */
+
+
+[data-theme="dark"] .schedule-table-container{
+
+
+    background:#101010 !important;
+
+
+    border-color:
+
+    rgba(255,255,255,.15) !important;
+
+
+}
+
+
+
+
+
+[data-theme="dark"] .schedule-table th,
+[data-theme="dark"] .schedule-table td{
+
+
+    background:#111111 !important;
+
+
+    color:#ffffff !important;
+
+
+    border-color:
+
+    rgba(255,255,255,.15) !important;
+
+
+}
+
+
+
+
+
+/* ==========================================================
+   KEEP SCHEDULE CARDS WHITE
+========================================================== */
+
+
+[data-theme="dark"] .schedule-card{
+
+
+    background:#ffffff !important;
+
+
+    color:#222222 !important;
+
+
+    border-color:
+
+    rgba(0,0,0,.15) !important;
+
+
+}
+
+
+
+
+
+[data-theme="dark"] .schedule-time{
+
+
+    color:#555555 !important;
+
+
+}
+
+
+
+
+
+
+/* ==========================================================
+   EMPLOYEE LOGO WHITE
+========================================================== */
+
+
+[data-theme="dark"] .employee-logo{
+
+
+    background:#ffffff !important;
+
+
+    color:#222222 !important;
+
+
+}
+
+
+
+
+
+
+/* ==========================================================
+   SHIFT FILTER BUTTONS
+========================================================== */
+
+
+[data-theme="dark"] .shift-filter{
+
+
+    background:#222222 !important;
+
+
+    color:#ffffff !important;
+
+
+    border-color:
+
+    rgba(255,255,255,.15) !important;
+
+
+}
+
+
+
+
+
+
+/* ==========================================================
+   GENERATE BUTTON
+========================================================== */
+
+
+[data-theme="dark"] .ai-generate-btn,
+[data-theme="dark"] .save-schedule-btn{
+
+
+    background:#222222 !important;
+
+
+    color:#ffffff !important;
+
+
+    border-color:
+
+    rgba(255,255,255,.15) !important;
+
+
+}
+
+
+
+
+
+
+/* ==========================================================
+   SELECTORS
+========================================================== */
+
+
+[data-theme="dark"] .schedule-popup-panel,
+[data-theme="dark"] .reliever-panel{
+
+
+    background:#1c1c1f !important;
+
+
+    color:#ffffff !important;
+
+
+    border-color:
+
+    rgba(255,255,255,.15) !important;
+
+
+}
+
+
+
+
+[data-theme="dark"] .schedule-popup-panel button,
+[data-theme="dark"] .reliever-panel button{
+
+
+    color:#ffffff !important;
+
+
+}
+
+
+
+/* ==========================================================
+   EMPLOYEE HOVER INFO
+========================================================== */
+
+
+[data-theme="dark"] .employee-info{
+
+
+    background:#1c1c1f !important;
+
+
+    color:#ffffff !important;
+
+
+    border-color:
+
+    rgba(255,255,255,.15) !important;
+
+
+}
+
+/* ==========================================================
+   SCHEDULE POPUP TRANSPARENCY FIX
+   RELIEVER + SHIFT SELECTOR
+========================================================== */
+
+
+/* RELIEVER POPUP */
+
+.reliever-panel{
+
+
+    background:#ffffff !important;
+
+
+    color:#222 !important;
+
+
+    border:1px solid rgba(0,0,0,.15) !important;
+
+
+    box-shadow:
+
+    0 15px 35px rgba(0,0,0,.25) !important;
+
+
+    backdrop-filter:none !important;
+
+
+    opacity:1 !important;
+
+
+}
+
+
+
+
+
+/* SHIFT / TIME POPUP */
+
+.schedule-popup-panel{
+
+
+    background:#ffffff !important;
+
+
+    color:#222 !important;
+
+
+    border:1px solid rgba(0,0,0,.15) !important;
+
+
+    box-shadow:
+
+    0 15px 35px rgba(0,0,0,.25) !important;
+
+
+    backdrop-filter:none !important;
+
+
+    opacity:1 !important;
+
+
+}
+
+
+
+
+
+
+
+/* POPUP BUTTONS */
+
+.reliever-panel button,
+.schedule-popup-panel button{
+
+
+    background:#ffffff !important;
+
+
+    color:#222 !important;
+
+
+    opacity:1 !important;
+
+
+}
+
+
+
+
+
+
+.reliever-panel button:hover,
+.schedule-popup-panel button:hover{
+
+
+    background:#eeeeee !important;
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================================
+   DARK MODE
+========================================================== */
+
+
+[data-theme="dark"] .reliever-panel,
+[data-theme="dark"] .schedule-popup-panel{
+
+
+    background:#1d1d22 !important;
+
+
+    color:#ffffff !important;
+
+
+    border-color:rgba(255,255,255,.15) !important;
+
+
+}
+
+
+
+
+
+
+
+[data-theme="dark"] .reliever-panel button,
+[data-theme="dark"] .schedule-popup-panel button{
+
+
+    background:#1d1d22 !important;
+
+
+    color:#ffffff !important;
+
+
+}
+
+
+
+
+
+
+
+[data-theme="dark"] .reliever-panel button:hover,
+[data-theme="dark"] .schedule-popup-panel button:hover{
+
+
+    background:#303038 !important;
+
+
+}
+
+
+
+
+
+
+
+/* SELECTOR TITLE */
+
+.reliever-panel .selector-title,
+.schedule-popup-panel .selector-title{
+
+
+    background:inherit !important;
+
+
+    color:inherit !important;
+
+
+    opacity:1 !important;
+
+
+}
+
+.reliever-logo{
+
+    width:28px;
+    height:28px;
+
+    border-radius:50%;
+
+    position:absolute;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+
+    background:white;
+
+    border:1px solid var(--schedule-border);
+
+    font-size:9px;
+
+    font-weight:900;
+
+
+    opacity:.45;
+
+    cursor:pointer;
+
+    z-index:1;
+
+}
+
+
+
+.reliever-one{
+
+    left:35px;
+
+}
+
+
+
+.reliever-two{
+
+    right:35px;
+
+}
+
+
+
+.employee-logo{
+
+    position:relative;
+
+    z-index:5;
+
+}

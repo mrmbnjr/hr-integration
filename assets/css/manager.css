@@ -1,0 +1,6336 @@
+/*---===ATTENDANCE PAGE===---*/
+.attendance-page{
+    height:calc(100vh - 160px);
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+}
+/*PAGE HEADER*/
+.attendance-heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    flex-shrink:0;
+}
+.attendance-actions{
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    gap:12px;
+    margin-bottom:15px;
+    flex-shrink:0;
+}
+.attendance-period{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 16px;
+    border-radius:var(--radius);
+    background:var(--glass);
+    border:1px solid var(--glass-border);
+    backdrop-filter:blur(20px);
+    color:var(--text);
+    font-size:13px;
+    font-weight:700;
+    box-shadow:var(--shadow);
+    transition:var(--transition);
+}
+.attendance-period:hover{
+    transform:translateY(-2px);
+    box-shadow:var(--shadow-gloss);
+}
+/*DOWNLOAD BUTTON*/
+.attendance-download-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:10px 18px;
+    border:none;
+    border-radius:var(--radius);
+    cursor:pointer;
+    font-size:13px;
+    font-weight:800;
+    color:var(--ram-white);
+    background:var(--ram-red);
+    box-shadow:var(--shadow);
+    transition:var(--transition);
+}
+.attendance-download-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:var(--shadow-gloss);
+}
+/*ATTENDANCE PANEL*/
+.attendance-panel{
+    flex:1;
+    min-height:0;
+    overflow:hidden;
+    padding:0;
+    border-radius:var(--radius);
+    background:var(--surface);
+    border:1px solid var(--border);
+    box-shadow:var(--shadow);
+    backdrop-filter:blur(20px);
+}
+.table-container{
+    width:100%;
+    height:100%;
+    overflow:auto;
+}
+.attendance-table{
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0;
+    table-layout:fixed;
+}
+.attendance-table thead{
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+.attendance-table th{
+    padding:14px 12px;
+    text-align:left;
+    font-size:12px;
+    font-weight:900;
+    color:var(--ram-white);
+    background:var(--ram-red);
+    border-right: 1px solid rgba(255,255,255,.25);
+}
+.attendance-table th:first-child{
+    border-top-left-radius:var(--radius);
+}
+.attendance-table th:last-child{
+    border-top-right-radius:var(--radius);
+}
+.attendance-table td{
+    padding:13px 12px;
+    height:55px;
+    font-size:13px;
+    font-weight:600;
+    color:var(--text);
+    background:var(--surface);
+    border-right:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+    overflow:hidden;
+    white-space:nowrap;
+    text-overflow:ellipsis;
+    transition:var(--transition);
+}
+.attendance-table tbody tr:hover td{
+    background: rgba(216,169,40,.15);
+}
+.attendance-table th:nth-child(1),
+.attendance-table td:nth-child(1){
+    width:8%;
+}
+.attendance-table th:nth-child(2),
+.attendance-table td:nth-child(2){
+    width:18%;
+}
+.attendance-table th:nth-child(3),
+.attendance-table td:nth-child(3),
+.attendance-table th:nth-child(4),
+.attendance-table td:nth-child(4),
+.attendance-table th:nth-child(5),
+.attendance-table td:nth-child(5),
+.attendance-table th:nth-child(6),
+.attendance-table td:nth-child(6){
+    width:10%;
+}
+.attendance-table th:nth-child(7),
+.attendance-table td:nth-child(7){
+    width:9%;
+}
+.attendance-table th:nth-child(8),
+.attendance-table td:nth-child(8){
+    width:10%;
+}
+.attendance-table th:nth-child(9),
+.attendance-table td:nth-child(9){
+    width:6%;
+}
+.attendance-table th:nth-child(10),
+.attendance-table td:nth-child(10){
+    width:11%;
+}
+/*STATUS BADGES*/
+.status{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:5px 14px;
+    border-radius:50px;
+    font-size:12px;
+    font-weight:800;
+}
+.status.present{
+    color:#166534;
+    background: rgba(22,163,74,.15);
+}
+.status.late{
+    color:#92400e;
+    background: rgba(217,119,6,.15);
+}
+.status.absent{
+    color:#991b1b;
+    background: rgba(220,38,38,.15);
+}
+.status.leave{
+    color:#1d4ed8;
+    background: rgba(37,99,235,.15);
+}
+.table-container::-webkit-scrollbar{
+    width:8px;
+}
+.table-container::-webkit-scrollbar-thumb{
+    background: var(--ram-red);
+    border-radius:20px;
+}
+/*DARK MODE ADJUSTMENT*/
+[data-theme="dark"] .attendance-table td{
+    background: rgba(255,255,255,.03);
+}
+[data-theme="dark"] .attendance-period{
+    background: var(--glass);
+}
+/*RESPONSIVE*/
+@media(max-width:900px){
+    .attendance-actions{
+        justify-content:flex-start;
+    }
+    .attendance-table{
+        min-width:950px;
+    }
+}
+/*---===SHIFT & SCHEDULING SYSTEM===---*/
+/*PAGE CONTROL*/
+.schedule-page{
+    height:calc(100vh - 160px);
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+}
+.schedule-page .page-heading{
+    flex-shrink:0;
+    margin-bottom:10px;
+}
+/*TOOLBAR*/
+.schedule-toolbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    margin-bottom:15px;
+    flex-shrink:0;
+}
+/*BUTTON STYLE*/
+.schedule-save-btn,
+.schedule-download-btn,
+.schedule-edit-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:10px 18px;
+    border:none;
+    border-radius:var(--radius);
+    cursor:pointer;
+    font-size:13px;
+    font-weight:800;
+    color:var(--ram-white);
+    background:var(--ram-red);
+    box-shadow:var(--shadow);
+    transition:var(--transition);
+}
+.schedule-save-btn{
+    color:var(--ram-black);
+    background:linear-gradient(135deg, #e8c34b, var(--ram-gold));
+}
+.schedule-save-btn:hover,
+.schedule-download-btn:hover,
+.schedule-edit-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:var(--shadow-gloss);
+}
+/*WEEK SELECTOR*/
+.schedule-week-selector{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+    padding:8px 18px;
+    border-radius:var(--radius);
+    background:var(--glass);
+    border:1px solid var(--glass-border);
+    backdrop-filter:blur(20px);
+    box-shadow:var(--shadow);
+}
+.week-btn{
+    border:none;
+    background:none;
+    cursor:pointer;
+    font-size:20px;
+    font-weight:900;
+    color:var(--ram-dark-red);
+}
+#scheduleWeek{
+    min-width:80px;
+    text-align:center;
+    font-weight:900;
+    color:var(--text);
+}
+/*DOWNLOAD DROPDOWN*/
+.download-wrapper{
+    position:relative;
+}
+.download-menu{
+    display:none;
+    flex-direction:column;
+    gap:8px;
+    position:absolute;
+    top:48px;
+    right:0;
+    z-index:1000;
+    min-width:180px;
+    padding:15px;
+    border-radius:var(--radius);
+    background:var(--glass-light);
+    border:1px solid var(--glass-border);
+    backdrop-filter:blur(25px);
+    box-shadow:var(--shadow-gloss);
+}
+.download-menu button{
+    padding:10px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    background:transparent;
+    color:var(--text);
+    font-weight:700;
+    text-align:left;
+    transition:var(--transition);
+}
+.download-menu button:hover{
+    background: rgba(216,169,40,.18);
+}
+.download-menu select{
+    width:100%;
+    padding:9px;
+    border-radius:12px;
+    border:1px solid var(--border);
+    background:var(--surface);
+    color:var(--text);
+    font-weight:700;
+}
+/*==================================================
+ SCHEDULE PANEL
+==================================================*/
+
+
+.schedule-panel{
+
+
+    flex:1;
+
+
+
+    min-height:0;
+
+
+
+    display:flex;
+
+
+
+    flex-direction:column;
+
+
+
+    overflow:hidden;
+
+
+
+    padding:0;
+
+
+
+    border-radius:var(--radius);
+
+
+
+    background:var(--surface);
+
+
+
+    border:
+
+    1px solid
+
+    var(--border);
+
+
+
+    box-shadow:var(--shadow);
+
+
+
+    backdrop-filter:blur(20px);
+
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ TABLE CONTAINER
+==================================================*/
+
+
+.schedule-table-container{
+
+
+    flex:1;
+
+
+
+    min-height:0;
+
+
+
+    overflow:auto;
+
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ TABLE
+==================================================*/
+
+
+.schedule-table{
+
+
+    width:100%;
+
+
+
+    border-collapse:separate;
+
+
+
+    border-spacing:0;
+
+
+
+    table-layout:fixed;
+
+
+
+}
+
+
+
+
+
+
+
+
+
+.schedule-table thead{
+
+
+    position:sticky;
+
+
+
+    top:0;
+
+
+
+    z-index:10;
+
+
+
+}
+
+
+
+
+
+
+
+
+.schedule-table th{
+
+
+    height:50px;
+
+
+
+    padding:12px;
+
+
+
+    text-align:center;
+
+
+
+    font-size:12px;
+
+
+
+    font-weight:900;
+
+
+
+    color:var(--ram-white);
+
+
+
+    background:var(--ram-red);
+
+
+
+    border-right:
+
+
+    1px solid
+
+    rgba(255,255,255,.25);
+
+
+
+}
+
+
+
+
+
+
+
+
+.schedule-table th:first-child{
+
+
+    width:180px;
+
+
+
+    text-align:left;
+
+
+
+    padding-left:18px;
+
+
+
+}
+
+
+
+
+
+
+
+
+
+.schedule-table td{
+
+
+    height:65px;
+
+
+
+    padding:10px;
+
+
+
+    text-align:center;
+
+
+
+    vertical-align:middle;
+
+
+
+    font-size:13px;
+
+
+
+    font-weight:700;
+
+
+
+    color:var(--text);
+
+
+
+    background:var(--surface);
+
+
+
+    border-right:
+
+
+    1px solid
+
+    var(--border);
+
+
+
+    border-bottom:
+
+
+    1px solid
+
+    var(--border);
+
+
+
+    transition:var(--transition);
+
+
+
+}
+
+
+
+
+
+
+
+
+
+.schedule-table td:first-child{
+
+
+    text-align:left;
+
+
+
+    font-weight:900;
+
+
+
+    padding-left:18px;
+
+
+
+    background:
+
+    rgba(216,169,40,.08);
+
+
+
+    border-right:
+
+
+    2px solid
+
+    var(--ram-gold);
+
+
+
+}
+
+
+
+
+
+
+
+
+
+.schedule-table tbody tr:hover td{
+
+
+    background:
+
+
+    rgba(216,169,40,.12);
+
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ EMPTY CELL
+==================================================*/
+
+
+.schedule-cell{
+
+
+    cursor:pointer;
+
+
+
+}
+
+
+
+
+
+.schedule-cell:hover{
+
+
+    background:
+
+
+    rgba(216,169,40,.20);
+
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ SAVED SCHEDULE CARD
+==================================================*/
+
+
+.schedule-item{
+
+
+    padding:8px 10px;
+
+
+
+    border-radius:12px;
+
+
+
+    color:var(--ram-white);
+
+
+
+    background:var(--ram-red);
+
+
+
+    font-size:12px;
+
+
+
+    font-weight:900;
+
+
+
+    box-shadow:
+
+
+    0 8px 20px rgba(0,0,0,.15);
+
+
+
+    transition:var(--transition);
+
+
+
+}
+
+
+
+
+
+
+
+.schedule-item:hover{
+
+
+    transform:scale(1.04);
+
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ TABLE SCROLLBAR
+==================================================*/
+
+
+.schedule-table-container::-webkit-scrollbar{
+
+
+    width:8px;
+
+
+
+    height:8px;
+
+
+
+}
+
+
+
+
+.schedule-table-container::-webkit-scrollbar-thumb{
+
+
+    background:
+
+    var(--ram-red);
+
+
+
+    border-radius:20px;
+
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ DARK MODE
+==================================================*/
+
+
+[data-theme="dark"] .schedule-table td{
+
+
+    background:
+
+
+    rgba(255,255,255,.04);
+
+
+
+}
+
+
+
+
+
+[data-theme="dark"] .schedule-table td:first-child{
+
+
+    background:
+
+
+    rgba(216,169,40,.08);
+
+
+
+}
+
+
+
+
+
+
+
+[data-theme="dark"] .schedule-item{
+
+
+    box-shadow:
+
+
+    0 8px 25px rgba(0,0,0,.45);
+
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ RESPONSIVE
+==================================================*/
+
+
+@media(max-width:900px){
+
+
+
+.schedule-toolbar{
+
+
+    flex-wrap:wrap;
+
+
+
+}
+
+
+
+
+.schedule-table{
+
+
+    min-width:900px;
+
+
+
+}
+
+
+
+
+.schedule-page{
+
+
+    height:calc(100vh - 140px);
+
+
+
+}
+
+
+
+}
+
+/*==================================================
+ MANAGER BIOMETRIC REGISTRATION
+ RAM-YUM GLOSSY THEME
+==================================================*/
+
+
+/*==================================================
+ PAGE
+==================================================*/
+
+.biometric-page{
+
+    min-height:calc(100vh - 160px);
+
+    display:flex;
+
+    flex-direction:column;
+
+    overflow:hidden;
+
+}
+
+
+
+
+/*==================================================
+ HEADER + DEVICE CONNECTION
+==================================================*/
+
+
+.biometric-heading{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:flex-start;
+
+    gap:30px;
+
+}
+
+
+
+
+.biometric-connect{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:20px;
+
+    padding-top:20px;
+
+}
+
+
+
+
+
+.device-info-inline{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+
+
+
+.device-info-inline i{
+
+    width:55px;
+
+    height:55px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:50%;
+
+    font-size:25px;
+
+    color:var(--ram-white);
+
+    background:var(--ram-red);
+
+    box-shadow:var(--shadow);
+
+}
+
+
+
+
+
+.device-info-inline h3{
+
+    margin:0;
+
+    color:var(--text);
+
+    font-size:17px;
+
+}
+
+
+
+
+
+.device-info-inline p{
+
+    margin-top:5px;
+
+    color:var(--muted);
+
+    font-size:13px;
+
+}
+
+
+
+
+
+
+
+/*==================================================
+ CONNECT BUTTON
+==================================================*/
+
+
+.device-connect-btn{
+
+
+    padding:10px 18px;
+
+
+    border:none;
+
+
+    border-radius:var(--radius);
+
+
+    cursor:pointer;
+
+
+    font-weight:800;
+
+
+    color:var(--ram-white);
+
+
+    background:var(--ram-red);
+
+
+    box-shadow:var(--shadow);
+
+
+    transition:var(--transition);
+
+
+}
+
+
+
+.device-connect-btn:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:var(--shadow-gloss);
+
+}
+
+
+
+
+
+
+
+
+/*==================================================
+ TABLE PANEL
+==================================================*/
+
+
+.biometric-panel{
+
+
+    flex:1;
+
+
+    min-height:0;
+
+
+    overflow:hidden;
+
+
+    padding:0;
+
+
+    border-radius:var(--radius);
+
+
+    background:var(--surface);
+
+
+    border:
+
+    1px solid
+
+    var(--border);
+
+
+    box-shadow:var(--shadow);
+
+
+}
+
+
+
+
+.biometric-panel .table-container{
+
+
+    height:100%;
+
+
+    overflow:auto;
+
+
+}
+
+
+
+
+
+
+
+
+/*==================================================
+ TABLE
+==================================================*/
+
+
+.biometric-table{
+
+
+    width:100%;
+
+
+    border-collapse:separate;
+
+
+    border-spacing:0;
+
+
+    table-layout:fixed;
+
+
+}
+
+
+
+
+
+.biometric-table thead{
+
+
+    position:sticky;
+
+
+    top:0;
+
+
+    z-index:5;
+
+
+}
+
+
+
+
+.biometric-table th{
+
+
+    padding:14px;
+
+
+    text-align:left;
+
+
+    font-size:12px;
+
+
+    font-weight:900;
+
+
+    color:var(--ram-white);
+
+
+    background:var(--ram-red);
+
+
+    border-right:
+
+    1px solid
+
+    rgba(255,255,255,.25);
+
+
+}
+
+
+
+
+.biometric-table td{
+
+
+    padding:14px;
+
+
+    height:55px;
+
+
+    color:var(--text);
+
+
+    font-size:13px;
+
+
+    font-weight:600;
+
+
+    border-right:
+
+    1px solid
+
+    var(--border);
+
+
+
+    border-bottom:
+
+    1px solid
+
+    var(--border);
+
+
+
+    transition:var(--transition);
+
+
+}
+
+
+
+
+.biometric-table tbody tr:hover td{
+
+
+    background:
+
+    rgba(216,169,40,.15);
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ REGISTERED GREEN INDICATOR
+==================================================*/
+
+
+.biometric-indicator{
+
+
+    display:inline-block;
+
+
+    width:12px;
+
+
+    height:12px;
+
+
+    border-radius:50%;
+
+
+    background:#22c55e;
+
+
+    box-shadow:
+
+    0 0 8px #22c55e;
+
+
+}
+
+
+
+
+
+
+
+
+
+
+/*==================================================
+ ACTION BUTTON
+==================================================*/
+
+
+.register-btn{
+
+
+    padding:8px 15px;
+
+
+    border:none;
+
+
+    border-radius:12px;
+
+
+    cursor:pointer;
+
+
+    font-size:12px;
+
+
+    font-weight:800;
+
+
+    color:var(--ram-white);
+
+
+    background:var(--ram-red);
+
+
+    transition:var(--transition);
+
+
+}
+
+
+
+.register-btn:hover{
+
+
+    transform:translateY(-2px);
+
+
+    box-shadow:var(--shadow-gloss);
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ REGISTER POPUP
+==================================================*/
+
+
+.biometric-popup{
+
+
+    display:none;
+
+
+    position:fixed;
+
+
+    inset:0;
+
+
+    z-index:999;
+
+
+    align-items:center;
+
+
+    justify-content:center;
+
+
+    background:
+
+    rgba(0,0,0,.45);
+
+
+    backdrop-filter:blur(8px);
+
+
+}
+
+
+
+
+
+
+
+.fingerprint-modal{
+
+
+    width:380px;
+
+
+    padding:35px;
+
+
+    border-radius:25px;
+
+
+    text-align:center;
+
+
+    background:var(--surface-solid);
+
+
+    box-shadow:var(--shadow-gloss);
+
+
+    border:
+
+    1px solid
+
+    var(--border);
+
+
+}
+
+
+
+
+.fingerprint-modal h2{
+
+
+    color:var(--text);
+
+
+    margin-bottom:10px;
+
+
+}
+
+
+
+
+.selected-employee{
+
+
+    color:var(--muted);
+
+
+    font-size:14px;
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ FINGERPRINT SCANNER
+==================================================*/
+
+
+.fingerprint-scanner{
+
+
+    width:230px;
+
+
+    height:230px;
+
+
+    margin:25px auto;
+
+
+    display:flex;
+
+
+    align-items:center;
+
+
+    justify-content:center;
+
+
+}
+
+
+
+
+
+.fingerprint-scanner i{
+
+
+    font-size:100px;
+
+
+    color:var(--ram-red);
+
+
+    animation:pulseFinger 1.5s infinite;
+
+
+}
+
+
+
+
+
+
+@keyframes pulseFinger{
+
+
+50%{
+
+
+    transform:scale(1.12);
+
+
+}
+
+
+}
+
+
+
+
+
+
+
+#scanStatus{
+
+
+    color:var(--text);
+
+
+    font-size:16px;
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ CANCEL BUTTON
+==================================================*/
+
+
+.cancel-scan-btn{
+
+
+    width:100%;
+
+
+    padding:12px;
+
+
+    margin-top:15px;
+
+
+    border:none;
+
+
+    border-radius:var(--radius);
+
+
+    cursor:pointer;
+
+
+    font-weight:800;
+
+
+    color:var(--text);
+
+
+    background:var(--ram-cream);
+
+
+}
+
+
+
+
+
+
+
+
+/*==================================================
+ REAL FINGERPRINT SVG ANIMATION
+==================================================*/
+
+
+.finger-line{
+
+
+    fill:none;
+
+
+    stroke:#cfcfcf;
+
+
+    stroke-width:8;
+
+
+    stroke-linecap:round;
+
+
+    transition:
+
+    stroke .6s ease,
+
+    filter .6s ease;
+
+
+}
+
+
+
+
+.finger-line.active{
+
+
+    stroke:#ff0000;
+
+
+    filter:
+
+    drop-shadow(0 0 5px #ff0000)
+
+    drop-shadow(0 0 12px #ff3333)
+
+    drop-shadow(0 0 20px #ff0000);
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ DARK MODE
+==================================================*/
+
+
+[data-theme="dark"] .fingerprint-modal{
+
+
+    background:var(--surface-solid);
+
+
+}
+
+
+
+[data-theme="dark"] .biometric-table td{
+
+
+    background:
+
+    rgba(255,255,255,.03);
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ RESPONSIVE
+==================================================*/
+
+
+@media(max-width:900px){
+
+
+
+.biometric-heading{
+
+
+    flex-direction:column;
+
+
+}
+
+
+
+
+.biometric-connect{
+
+
+    width:100%;
+
+
+    justify-content:space-between;
+
+
+}
+
+
+
+
+.biometric-table{
+
+
+    min-width:700px;
+
+
+}
+
+
+
+}
+/*==================================================
+ MANAGER ATTENDANCE SYSTEM
+ RAM-YUM GLOSSY THEME
+ USING GLOBAL THEME VARIABLES
+==================================================*/
+
+
+/*==================================================
+ ATTENDANCE PAGE
+==================================================*/
+
+
+.attendance-page{
+
+    height:calc(100vh - 160px);
+
+    display:flex;
+
+    flex-direction:column;
+
+    overflow:hidden;
+
+}
+
+
+
+
+
+/*==================================================
+ PAGE HEADER
+==================================================*/
+
+
+.attendance-heading{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:20px;
+
+    flex-shrink:0;
+
+}
+
+
+
+
+
+
+
+/*==================================================
+ ACTION BAR
+==================================================*/
+
+
+.attendance-actions{
+
+
+    display:flex;
+
+
+    align-items:center;
+
+
+    justify-content:flex-end;
+
+
+    gap:12px;
+
+
+    margin-bottom:15px;
+
+
+    flex-shrink:0;
+
+
+}
+
+
+
+
+
+
+
+/*==================================================
+ DATE CARD
+==================================================*/
+
+
+.attendance-period{
+
+
+    display:flex;
+
+
+    align-items:center;
+
+
+    gap:10px;
+
+
+
+    padding:10px 16px;
+
+
+
+    border-radius:var(--radius);
+
+
+
+    background:var(--glass);
+
+
+
+    border:
+
+    1px solid
+
+    var(--glass-border);
+
+
+
+    backdrop-filter:blur(20px);
+
+
+
+    color:var(--text);
+
+
+
+    font-size:13px;
+
+
+
+    font-weight:700;
+
+
+
+    box-shadow:var(--shadow);
+
+
+
+    transition:var(--transition);
+
+
+
+}
+
+
+
+
+
+.attendance-period:hover{
+
+
+    transform:translateY(-2px);
+
+
+
+    box-shadow:var(--shadow-gloss);
+
+
+
+}
+
+
+
+
+
+
+
+/*==================================================
+ DOWNLOAD BUTTON
+==================================================*/
+
+
+.attendance-download-btn{
+
+
+    display:flex;
+
+
+    align-items:center;
+
+
+    justify-content:center;
+
+
+    gap:8px;
+
+
+
+    padding:10px 18px;
+
+
+
+    border:none;
+
+
+
+    border-radius:var(--radius);
+
+
+
+    cursor:pointer;
+
+
+
+    font-size:13px;
+
+
+
+    font-weight:800;
+
+
+
+    color:var(--ram-white);
+
+
+
+    background:var(--ram-red);
+
+
+
+    box-shadow:var(--shadow);
+
+
+
+    transition:var(--transition);
+
+
+
+}
+
+
+
+
+
+.attendance-download-btn:hover{
+
+
+    transform:translateY(-3px);
+
+
+
+    box-shadow:var(--shadow-gloss);
+
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ ATTENDANCE PANEL
+==================================================*/
+
+
+.attendance-panel{
+
+
+    flex:1;
+
+
+
+    min-height:0;
+
+
+
+    overflow:hidden;
+
+
+
+    padding:0;
+
+
+
+    border-radius:var(--radius);
+
+
+
+    background:var(--surface);
+
+
+
+    border:
+
+    1px solid
+
+    var(--border);
+
+
+
+    box-shadow:var(--shadow);
+
+
+
+    backdrop-filter:blur(20px);
+
+
+
+}
+
+
+
+
+
+
+
+
+/*==================================================
+ TABLE AREA
+==================================================*/
+
+
+.table-container{
+
+
+    width:100%;
+
+
+
+    height:100%;
+
+
+
+    overflow:auto;
+
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ TABLE
+==================================================*/
+
+
+.attendance-table{
+
+
+    width:100%;
+
+
+
+    border-collapse:separate;
+
+
+
+    border-spacing:0;
+
+
+
+    table-layout:fixed;
+
+
+
+}
+
+
+
+
+
+
+
+.attendance-table thead{
+
+
+    position:sticky;
+
+
+
+    top:0;
+
+
+
+    z-index:10;
+
+
+
+}
+
+
+
+
+
+
+
+
+.attendance-table th{
+
+
+    padding:14px 12px;
+
+
+
+    text-align:left;
+
+
+
+    font-size:12px;
+
+
+
+    font-weight:900;
+
+
+
+    color:var(--ram-white);
+
+
+
+    background:var(--ram-red);
+
+
+
+    border-right:
+
+    1px solid
+
+    rgba(255,255,255,.25);
+
+
+
+}
+
+
+
+
+
+
+
+
+.attendance-table th:first-child{
+
+
+    border-top-left-radius:var(--radius);
+
+
+
+}
+
+
+
+.attendance-table th:last-child{
+
+
+    border-top-right-radius:var(--radius);
+
+
+
+}
+
+
+
+
+
+
+
+
+
+.attendance-table td{
+
+
+    padding:13px 12px;
+
+
+
+    height:55px;
+
+
+
+    font-size:13px;
+
+
+
+    font-weight:600;
+
+
+
+    color:var(--text);
+
+
+
+    background:var(--surface);
+
+
+
+    border-right:
+
+    1px solid
+
+    var(--border);
+
+
+
+    border-bottom:
+
+    1px solid
+
+    var(--border);
+
+
+
+    overflow:hidden;
+
+
+
+    white-space:nowrap;
+
+
+
+    text-overflow:ellipsis;
+
+
+
+    transition:var(--transition);
+
+
+
+}
+
+
+
+
+
+
+
+
+.attendance-table tbody tr:hover td{
+
+
+    background:
+
+    rgba(216,169,40,.15);
+
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ COLUMN WIDTH
+==================================================*/
+
+
+.attendance-table th:nth-child(1),
+.attendance-table td:nth-child(1){
+
+    width:8%;
+
+}
+
+
+
+.attendance-table th:nth-child(2),
+.attendance-table td:nth-child(2){
+
+    width:18%;
+
+}
+
+
+
+.attendance-table th:nth-child(3),
+.attendance-table td:nth-child(3),
+.attendance-table th:nth-child(4),
+.attendance-table td:nth-child(4),
+.attendance-table th:nth-child(5),
+.attendance-table td:nth-child(5),
+.attendance-table th:nth-child(6),
+.attendance-table td:nth-child(6){
+
+    width:10%;
+
+}
+
+
+
+.attendance-table th:nth-child(7),
+.attendance-table td:nth-child(7){
+
+    width:9%;
+
+}
+
+
+
+.attendance-table th:nth-child(8),
+.attendance-table td:nth-child(8){
+
+    width:10%;
+
+}
+
+
+
+.attendance-table th:nth-child(9),
+.attendance-table td:nth-child(9){
+
+    width:6%;
+
+}
+
+
+
+.attendance-table th:nth-child(10),
+.attendance-table td:nth-child(10){
+
+    width:11%;
+
+}
+
+
+
+
+
+
+
+
+/*==================================================
+ STATUS BADGES
+==================================================*/
+
+
+.status{
+
+
+    display:inline-flex;
+
+
+
+    align-items:center;
+
+
+
+    justify-content:center;
+
+
+
+    padding:5px 14px;
+
+
+
+    border-radius:50px;
+
+
+
+    font-size:12px;
+
+
+
+    font-weight:800;
+
+
+
+}
+
+
+
+
+
+.status.present{
+
+
+    color:#166534;
+
+
+
+    background:
+
+    rgba(22,163,74,.15);
+
+
+
+}
+
+
+
+
+
+.status.late{
+
+
+    color:#92400e;
+
+
+
+    background:
+
+    rgba(217,119,6,.15);
+
+
+
+}
+
+
+
+
+
+.status.absent{
+
+
+    color:#991b1b;
+
+
+
+    background:
+
+    rgba(220,38,38,.15);
+
+
+
+}
+
+
+
+
+
+.status.leave{
+
+
+    color:#1d4ed8;
+
+
+
+    background:
+
+    rgba(37,99,235,.15);
+
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ SCROLLBAR
+==================================================*/
+
+
+.table-container::-webkit-scrollbar{
+
+
+    width:8px;
+
+
+
+}
+
+
+
+
+.table-container::-webkit-scrollbar-thumb{
+
+
+    background:
+
+    var(--ram-red);
+
+
+
+    border-radius:20px;
+
+
+
+}
+
+
+
+
+
+
+
+
+/*==================================================
+ DARK MODE ADJUSTMENT
+==================================================*/
+
+
+[data-theme="dark"] .attendance-table td{
+
+
+    background:
+
+    rgba(255,255,255,.03);
+
+
+
+}
+
+
+
+
+
+[data-theme="dark"] .attendance-period{
+
+
+    background:
+
+    var(--glass);
+
+
+
+}
+
+
+
+
+
+
+
+
+/*==================================================
+ RESPONSIVE
+==================================================*/
+
+
+@media(max-width:900px){
+
+
+    .attendance-actions{
+
+
+        justify-content:flex-start;
+
+
+    }
+    .attendance-table{
+        min-width:950px;
+    }
+}
+
+/*==================================================
+ MANAGER SCHEDULING SYSTEM
+ RAM-YUM GLOSSY THEME
+ USING GLOBAL THEME VARIABLES
+==================================================*/
+
+
+
+
+
+/*==================================================
+ PAGE CONTROL
+==================================================*/
+
+
+.schedule-page{
+
+
+    height:calc(100vh - 160px);
+
+
+
+    display:flex;
+
+
+
+    flex-direction:column;
+
+
+
+    overflow:hidden;
+
+
+
+}
+
+
+
+
+
+
+
+
+/*==================================================
+ PAGE HEADER
+==================================================*/
+
+
+.schedule-page .page-heading{
+
+
+    flex-shrink:0;
+
+
+
+    margin-bottom:10px;
+
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ TOOLBAR
+==================================================*/
+
+
+.schedule-toolbar{
+
+
+    display:flex;
+
+
+
+    align-items:center;
+
+
+
+    justify-content:space-between;
+
+
+
+    gap:15px;
+
+
+
+    margin-bottom:15px;
+
+
+
+    flex-shrink:0;
+
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ BUTTON STYLE
+==================================================*/
+
+
+.schedule-save-btn,
+.schedule-download-btn,
+.schedule-edit-btn{
+
+
+    display:flex;
+
+
+
+    align-items:center;
+
+
+
+    justify-content:center;
+
+
+
+    gap:8px;
+
+
+
+    padding:10px 18px;
+
+
+
+    border:none;
+
+
+
+    border-radius:var(--radius);
+
+
+
+    cursor:pointer;
+
+
+
+    font-size:13px;
+
+
+
+    font-weight:800;
+
+
+
+    color:var(--ram-white);
+
+
+
+    background:var(--ram-red);
+
+
+
+    box-shadow:var(--shadow);
+
+
+
+    transition:var(--transition);
+
+
+
+}
+
+
+
+
+
+
+
+
+.schedule-save-btn{
+
+
+    color:var(--ram-black);
+
+
+
+    background:
+
+
+    linear-gradient(
+
+        135deg,
+
+        #e8c34b,
+
+        var(--ram-gold)
+
+    );
+
+
+
+}
+
+
+
+
+
+
+
+
+.schedule-save-btn:hover,
+.schedule-download-btn:hover,
+.schedule-edit-btn:hover{
+
+
+    transform:translateY(-3px);
+
+
+
+    box-shadow:var(--shadow-gloss);
+
+
+
+}
+
+
+
+
+
+
+
+
+/*==================================================
+ WEEK SELECTOR
+==================================================*/
+
+
+.schedule-week-selector{
+
+
+    display:flex;
+
+
+
+    align-items:center;
+
+
+
+    justify-content:center;
+
+
+
+    gap:18px;
+
+
+
+    padding:8px 18px;
+
+
+
+    border-radius:var(--radius);
+
+
+
+    background:var(--glass);
+
+
+
+    border:
+
+    1px solid
+
+    var(--glass-border);
+
+
+
+    backdrop-filter:blur(20px);
+
+
+
+    box-shadow:var(--shadow);
+
+
+
+}
+
+
+
+
+
+
+
+
+.week-btn{
+
+
+    border:none;
+
+
+
+    background:none;
+
+
+
+    cursor:pointer;
+
+
+
+    font-size:20px;
+
+
+
+    font-weight:900;
+
+
+
+    color:var(--ram-dark-red);
+
+
+
+}
+
+
+
+
+
+
+
+
+#scheduleWeek{
+
+
+    min-width:80px;
+
+
+
+    text-align:center;
+
+
+
+    font-weight:900;
+
+
+
+    color:var(--text);
+
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ DOWNLOAD DROPDOWN
+==================================================*/
+
+
+.download-wrapper{
+
+
+    position:relative;
+
+
+
+}
+
+
+
+
+
+
+.download-menu{
+
+
+    display:none;
+
+
+
+    flex-direction:column;
+
+
+
+    gap:8px;
+
+
+
+    position:absolute;
+
+
+
+    top:48px;
+
+
+
+    right:0;
+
+
+
+    z-index:1000;
+
+
+
+    min-width:180px;
+
+
+
+    padding:15px;
+
+
+
+    border-radius:var(--radius);
+
+
+
+    background:var(--glass-light);
+
+
+
+    border:
+
+    1px solid
+
+    var(--glass-border);
+
+
+
+    backdrop-filter:blur(25px);
+
+
+
+    box-shadow:var(--shadow-gloss);
+
+
+
+}
+
+
+
+
+
+
+
+.download-menu button{
+
+
+    padding:10px;
+
+
+
+    border:none;
+
+
+
+    border-radius:12px;
+
+
+
+    cursor:pointer;
+
+
+
+    background:transparent;
+
+
+
+    color:var(--text);
+
+
+
+    font-weight:700;
+
+
+
+    text-align:left;
+
+
+
+    transition:var(--transition);
+
+
+
+}
+
+
+
+
+
+
+
+.download-menu button:hover{
+
+
+    background:
+
+    rgba(216,169,40,.18);
+
+
+
+}
+
+
+
+
+
+
+
+
+.download-menu select{
+
+
+    width:100%;
+
+
+
+    padding:9px;
+
+
+
+    border-radius:12px;
+
+
+
+    border:1px solid var(--border);
+
+
+
+    background:var(--surface);
+
+
+
+    color:var(--text);
+
+
+
+    font-weight:700;
+
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ SCHEDULE PANEL
+==================================================*/
+
+
+.schedule-panel{
+
+
+    flex:1;
+
+
+
+    min-height:0;
+
+
+
+    display:flex;
+
+
+
+    flex-direction:column;
+
+
+
+    overflow:hidden;
+
+
+
+    padding:0;
+
+
+
+    border-radius:var(--radius);
+
+
+
+    background:var(--surface);
+
+
+
+    border:
+
+    1px solid
+
+    var(--border);
+
+
+
+    box-shadow:var(--shadow);
+
+
+
+    backdrop-filter:blur(20px);
+
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ TABLE CONTAINER
+==================================================*/
+
+
+.schedule-table-container{
+
+
+    flex:1;
+
+
+
+    min-height:0;
+
+
+
+    overflow:auto;
+
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ TABLE
+==================================================*/
+
+
+.schedule-table{
+
+
+    width:100%;
+
+
+
+    border-collapse:separate;
+
+
+
+    border-spacing:0;
+
+
+
+    table-layout:fixed;
+
+
+
+}
+
+
+
+
+
+
+
+
+
+.schedule-table thead{
+
+
+    position:sticky;
+
+
+
+    top:0;
+
+
+
+    z-index:10;
+
+
+
+}
+
+
+
+
+
+
+
+
+.schedule-table th{
+
+
+    height:50px;
+
+
+
+    padding:12px;
+
+
+
+    text-align:center;
+
+
+
+    font-size:12px;
+
+
+
+    font-weight:900;
+
+
+
+    color:var(--ram-white);
+
+
+
+    background:var(--ram-red);
+
+
+
+    border-right:
+
+
+    1px solid
+
+    rgba(255,255,255,.25);
+
+
+
+}
+
+
+
+
+
+
+
+
+.schedule-table th:first-child{
+
+
+    width:180px;
+
+
+
+    text-align:left;
+
+
+
+    padding-left:18px;
+
+
+
+}
+
+
+
+
+
+
+
+
+
+.schedule-table td{
+
+
+    height:65px;
+
+
+
+    padding:10px;
+
+
+
+    text-align:center;
+
+
+
+    vertical-align:middle;
+
+
+
+    font-size:13px;
+
+
+
+    font-weight:700;
+
+
+
+    color:var(--text);
+
+
+
+    background:var(--surface);
+
+
+
+    border-right:
+
+
+    1px solid
+
+    var(--border);
+
+
+
+    border-bottom:
+
+
+    1px solid
+
+    var(--border);
+
+
+
+    transition:var(--transition);
+
+
+
+}
+
+
+
+
+
+
+
+
+
+.schedule-table td:first-child{
+
+
+    text-align:left;
+
+
+
+    font-weight:900;
+
+
+
+    padding-left:18px;
+
+
+
+    background:
+
+    rgba(216,169,40,.08);
+
+
+
+    border-right:
+
+
+    2px solid
+
+    var(--ram-gold);
+
+
+
+}
+
+
+
+
+
+
+
+
+
+.schedule-table tbody tr:hover td{
+
+
+    background:
+
+
+    rgba(216,169,40,.12);
+
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ EMPTY CELL
+==================================================*/
+
+
+.schedule-cell{
+
+
+    cursor:pointer;
+
+
+
+}
+
+
+
+
+
+.schedule-cell:hover{
+
+
+    background:
+
+
+    rgba(216,169,40,.20);
+
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ SAVED SCHEDULE CARD
+==================================================*/
+
+
+.schedule-item{
+
+
+    padding:8px 10px;
+
+
+
+    border-radius:12px;
+
+
+
+    color:var(--ram-white);
+
+
+
+    background:var(--ram-red);
+
+
+
+    font-size:12px;
+
+
+
+    font-weight:900;
+
+
+
+    box-shadow:
+
+
+    0 8px 20px rgba(0,0,0,.15);
+
+
+
+    transition:var(--transition);
+
+
+
+}
+
+
+
+
+
+
+
+.schedule-item:hover{
+
+
+    transform:scale(1.04);
+
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ TABLE SCROLLBAR
+==================================================*/
+
+
+.schedule-table-container::-webkit-scrollbar{
+
+
+    width:8px;
+
+
+
+    height:8px;
+
+
+
+}
+
+
+
+
+.schedule-table-container::-webkit-scrollbar-thumb{
+
+
+    background:
+
+    var(--ram-red);
+
+
+
+    border-radius:20px;
+
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ DARK MODE
+==================================================*/
+
+
+[data-theme="dark"] .schedule-table td{
+
+
+    background:
+
+
+    rgba(255,255,255,.04);
+
+
+
+}
+
+
+
+
+
+[data-theme="dark"] .schedule-table td:first-child{
+
+
+    background:
+
+
+    rgba(216,169,40,.08);
+
+
+
+}
+
+
+
+
+
+
+
+[data-theme="dark"] .schedule-item{
+
+
+    box-shadow:
+
+
+    0 8px 25px rgba(0,0,0,.45);
+
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ RESPONSIVE
+==================================================*/
+
+
+@media(max-width:900px){
+
+
+
+.schedule-toolbar{
+
+
+    flex-wrap:wrap;
+
+
+
+}
+
+
+
+
+.schedule-table{
+
+
+    min-width:900px;
+
+
+
+}
+
+
+
+
+.schedule-page{
+
+
+    height:calc(100vh - 140px);
+
+
+
+}
+
+
+
+}
+
+/*==================================================
+ MANAGER BIOMETRIC REGISTRATION
+ RAM-YUM GLOSSY THEME
+==================================================*/
+
+
+
+/*==================================================
+ PAGE
+==================================================*/
+
+
+.biometric-page{
+
+
+    min-height:calc(100vh - 160px);
+
+
+    display:flex;
+
+
+    flex-direction:column;
+
+
+    overflow:hidden;
+
+
+}
+
+
+
+
+
+
+
+/*==================================================
+ DEVICE CARD
+==================================================*/
+
+
+.biometric-device-card{
+
+
+    display:flex;
+
+
+    justify-content:space-between;
+
+
+    align-items:center;
+
+
+    gap:20px;
+
+
+    padding:20px;
+
+
+    margin-bottom:15px;
+
+
+    border-radius:var(--radius);
+
+
+    background:var(--surface);
+
+
+    border:
+
+    1px solid
+
+    var(--border);
+
+
+
+    box-shadow:var(--shadow);
+
+
+    backdrop-filter:blur(20px);
+
+
+
+}
+
+
+
+
+
+
+
+.device-info{
+
+
+    display:flex;
+
+
+    align-items:center;
+
+
+    gap:15px;
+
+
+}
+
+
+
+
+.device-info i{
+
+
+    width:55px;
+
+
+    height:55px;
+
+
+    display:flex;
+
+
+    align-items:center;
+
+
+    justify-content:center;
+
+
+    border-radius:50%;
+
+
+    font-size:25px;
+
+
+    color:var(--ram-white);
+
+
+    background:var(--ram-red);
+
+
+    box-shadow:var(--shadow);
+
+
+}
+
+
+
+
+
+.device-info h3{
+
+
+    margin:0;
+
+
+    color:var(--text);
+
+
+    font-size:18px;
+
+
+}
+
+
+
+
+
+.device-info p{
+
+
+    margin-top:5px;
+
+
+    color:var(--muted);
+
+
+    font-size:13px;
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ DEVICE BUTTON
+==================================================*/
+
+
+.device-connect-btn{
+
+
+    padding:10px 18px;
+
+
+    border:none;
+
+
+    border-radius:var(--radius);
+
+
+    cursor:pointer;
+
+
+    font-weight:800;
+
+
+    color:var(--ram-white);
+
+
+    background:var(--ram-red);
+
+
+    box-shadow:var(--shadow);
+
+
+    transition:var(--transition);
+
+
+}
+
+
+
+
+.device-connect-btn:hover{
+
+
+    transform:translateY(-3px);
+
+
+    box-shadow:var(--shadow-gloss);
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ SEARCH
+==================================================*/
+
+
+.biometric-toolbar{
+
+
+    margin-bottom:15px;
+
+
+}
+
+
+
+
+
+.biometric-toolbar input{
+
+
+    width:300px;
+
+
+    padding:12px 15px;
+
+
+    border-radius:var(--radius);
+
+
+    border:
+
+    1px solid
+
+    var(--border);
+
+
+
+    background:var(--glass);
+
+
+    color:var(--text);
+
+
+    outline:none;
+
+
+    backdrop-filter:blur(15px);
+
+
+
+}
+
+
+
+
+
+
+.biometric-toolbar input:focus{
+
+
+    border-color:var(--ram-gold);
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ TABLE PANEL
+==================================================*/
+
+
+.biometric-panel{
+
+
+    flex:1;
+
+
+    min-height:0;
+
+
+    overflow:hidden;
+
+
+    padding:0;
+
+
+    border-radius:var(--radius);
+
+
+    background:var(--surface);
+
+
+    border:
+
+    1px solid
+
+    var(--border);
+
+
+
+    box-shadow:var(--shadow);
+
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ TABLE
+==================================================*/
+
+
+.biometric-table{
+
+
+    width:100%;
+
+
+    border-collapse:separate;
+
+
+    border-spacing:0;
+
+
+    table-layout:fixed;
+
+
+
+}
+
+
+
+
+.biometric-panel .table-container{
+
+
+    height:100%;
+
+
+    overflow:auto;
+
+
+}
+
+
+
+
+
+
+.biometric-table thead{
+
+
+    position:sticky;
+
+
+    top:0;
+
+
+    z-index:5;
+
+
+}
+
+
+
+
+
+
+
+.biometric-table th{
+
+
+    padding:14px;
+
+
+    text-align:left;
+
+
+    font-size:12px;
+
+
+    font-weight:900;
+
+
+    color:var(--ram-white);
+
+
+    background:var(--ram-red);
+
+
+    border-right:
+
+
+    1px solid
+
+    rgba(255,255,255,.25);
+
+
+}
+
+
+
+
+
+
+
+.biometric-table td{
+
+
+    padding:14px;
+
+
+    height:55px;
+
+
+    color:var(--text);
+
+
+    font-size:13px;
+
+
+    font-weight:600;
+
+
+    border-right:
+
+
+    1px solid
+
+    var(--border);
+
+
+
+    border-bottom:
+
+
+    1px solid
+
+    var(--border);
+
+
+
+    transition:var(--transition);
+
+
+}
+
+
+
+
+
+
+
+.biometric-table tbody tr:hover td{
+
+
+    background:
+
+
+    rgba(216,169,40,.15);
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ STATUS
+==================================================*/
+
+
+.biometric-status{
+
+
+    display:inline-flex;
+
+
+    padding:5px 14px;
+
+
+    border-radius:50px;
+
+
+    font-size:12px;
+
+
+    font-weight:800;
+
+
+}
+
+
+
+
+
+
+
+.biometric-status.registered{
+
+
+    color:#166534;
+
+
+    background:
+
+    rgba(22,163,74,.15);
+
+
+}
+
+
+
+
+
+
+
+.biometric-status.unregistered{
+
+
+    color:#991b1b;
+
+
+    background:
+
+    rgba(220,38,38,.15);
+
+
+}
+
+
+
+
+
+
+
+.biometric-status.inactive{
+
+
+    color:#92400e;
+
+
+    background:
+
+    rgba(217,119,6,.15);
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ ACTION BUTTONS
+==================================================*/
+
+
+.biometric-action-btn{
+
+
+    padding:8px 14px;
+
+
+    border:none;
+
+
+    border-radius:12px;
+
+
+    cursor:pointer;
+
+
+    font-size:12px;
+
+
+    font-weight:800;
+
+
+    transition:var(--transition);
+
+
+}
+
+
+
+
+.register-btn{
+
+
+    color:var(--ram-white);
+
+
+    background:var(--ram-red);
+
+
+}
+
+
+
+
+.remove-btn{
+
+
+    color:var(--ram-white);
+
+
+    background:#dc2626;
+
+
+}
+
+
+
+
+
+.biometric-action-btn:hover{
+
+
+    transform:translateY(-2px);
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ REGISTER POPUP
+==================================================*/
+
+
+.biometric-panel-popup{
+
+
+    display:none;
+
+
+    position:fixed;
+
+
+    inset:0;
+
+
+    z-index:999;
+
+
+    align-items:center;
+
+
+    justify-content:center;
+
+
+    background:
+
+
+    rgba(0,0,0,.35);
+
+
+    backdrop-filter:blur(8px);
+
+
+}
+
+
+
+
+
+
+
+.biometric-popup-box{
+
+
+    width:350px;
+
+
+    padding:30px;
+
+
+    border-radius:20px;
+
+
+    text-align:center;
+
+
+    background:var(--surface-solid);
+
+
+    box-shadow:var(--shadow-gloss);
+
+
+}
+
+
+
+
+
+
+
+.biometric-popup-box h2{
+
+
+    color:var(--text);
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ FINGERPRINT AREA
+==================================================*/
+
+
+.finger-scanner{
+
+
+    margin:25px 0;
+
+
+    padding:30px;
+
+
+    border-radius:20px;
+
+
+    background:
+
+
+    rgba(216,169,40,.15);
+
+
+}
+
+
+
+
+.finger-scanner i{
+
+
+    font-size:70px;
+
+
+    color:var(--ram-dark-red);
+
+
+    animation:pulseFinger 1.5s infinite;
+
+
+}
+
+
+
+
+@keyframes pulseFinger{
+
+
+    50%{
+
+
+        transform:scale(1.1);
+
+
+    }
+
+}
+
+
+
+
+
+.finger-scanner p{
+
+
+    color:var(--muted);
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ POPUP BUTTONS
+==================================================*/
+
+
+#startScanBtn,
+#cancelScanBtn{
+
+
+    width:100%;
+
+
+    padding:12px;
+
+
+    margin-top:10px;
+
+
+    border:none;
+
+
+    border-radius:var(--radius);
+
+
+    cursor:pointer;
+
+
+    font-weight:800;
+
+
+}
+
+
+
+
+
+#startScanBtn{
+
+
+    color:var(--ram-white);
+
+
+    background:var(--ram-red);
+
+
+}
+
+
+
+
+
+#cancelScanBtn{
+
+
+    color:var(--text);
+
+
+    background:var(--ram-cream);
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ DARK MODE
+==================================================*/
+
+
+[data-theme="dark"] .biometric-popup-box{
+
+
+    background:var(--surface-solid);
+
+
+}
+
+
+
+[data-theme="dark"] .biometric-table td{
+
+
+    background:
+
+
+    rgba(255,255,255,.03);
+
+
+}
+
+
+
+
+
+
+
+
+
+/*==================================================
+ RESPONSIVE
+==================================================*/
+
+
+@media(max-width:900px){
+
+
+    .biometric-device-card{
+
+
+        flex-direction:column;
+
+
+        align-items:flex-start;
+
+
+    }
+
+
+
+
+
+    .biometric-toolbar input{
+
+
+        width:100%;
+
+
+    }
+
+
+
+
+
+    .biometric-table{
+
+
+        min-width:900px;
+
+
+    }
+
+
+}
+.fingerprint-scanner{
+
+    width:230px;
+    height:230px;
+
+    margin:20px auto;
+
+}
+
+
+
+#fingerprintSVG{
+
+    width:100%;
+    height:100%;
+
+}
+
+
+
+.finger-line{
+
+    fill:none;
+
+    stroke:#cfcfcf;
+
+    stroke-width:8;
+
+    stroke-linecap:round;
+
+    transition:
+    stroke .6s ease,
+    filter .6s ease;
+
+}
+
+
+
+
+.finger-line.active{
+
+    stroke:#ff0000;
+
+
+    filter:
+    drop-shadow(0 0 5px #ff0000)
+    drop-shadow(0 0 12px #ff3333)
+    drop-shadow(0 0 20px #ff0000);
+
+}
+/* ======================================
+   BIOMETRIC POPUP FIX
+====================================== */
+
+
+.biometric-popup{
+
+    display:none;
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,0.45);
+
+    z-index:99999;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+
+
+
+
+.fingerprint-modal{
+
+    width:380px;
+
+    padding:35px;
+
+    background:white;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    box-shadow:0 20px 50px rgba(0,0,0,.3);
+
+}
+
+
+
+
+
+.fingerprint-scanner{
+
+    width:220px;
+
+    height:220px;
+
+    margin:20px auto;
+
+}
+
+
+
+
+
+#fingerprintSVG{
+
+    width:100%;
+
+    height:100%;
+
+}
+
+
+
+
+
+.finger-line{
+
+    fill:none;
+
+    stroke:#c7c7c7;
+
+    stroke-width:8;
+
+    stroke-linecap:round;
+
+}
+
+
+
+
+
+.finger-line.active{
+
+    stroke:#e60000;
+
+    filter:
+    drop-shadow(0 0 8px red)
+    drop-shadow(0 0 15px red);
+
+}
+
+/* ==========================================
+   MANAGER TIMESHEET COMPLETE STYLE
+========================================== */
+
+
+/* MAIN PAGE */
+
+.timesheet-page{
+
+    width:100%;
+
+    min-height:0;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:20px;
+
+    overflow:visible;
+
+}
+
+
+
+/* ==========================================
+   PAGE HEADER
+========================================== */
+
+
+.timesheet-page .page-heading{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+}
+
+
+
+
+
+/* ==========================================
+   DOWNLOAD BUTTON
+========================================== */
+
+
+.timesheet-download{
+
+    position:relative;
+
+}
+
+
+
+.timesheet-download-btn{
+
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+
+    padding:10px 16px;
+
+
+    border:none;
+
+
+    border-radius:10px;
+
+
+    background:var(--ram-red);
+
+
+    color:white;
+
+
+    font-size:13px;
+
+
+    font-weight:800;
+
+
+    cursor:pointer;
+
+
+}
+
+
+
+
+
+.timesheet-download-menu{
+
+
+    display:none;
+
+
+    position:absolute;
+
+
+    right:0;
+
+
+    top:45px;
+
+
+    z-index:100;
+
+
+    min-width:170px;
+
+
+    padding:8px;
+
+
+    border-radius:12px;
+
+
+    background:var(--surface);
+
+
+    border:1px solid var(--border);
+
+
+    box-shadow:var(--shadow);
+
+
+}
+
+
+
+.timesheet-download-menu.show{
+
+
+    display:flex;
+
+
+    flex-direction:column;
+
+
+    gap:5px;
+
+
+}
+
+
+
+
+
+.timesheet-download-menu button{
+
+
+    padding:9px 12px;
+
+
+    border:none;
+
+
+    background:none;
+
+
+    text-align:left;
+
+
+    border-radius:8px;
+
+
+    color:var(--text);
+
+
+    font-size:13px;
+
+
+    cursor:pointer;
+
+
+}
+
+
+
+.timesheet-download-menu button:hover{
+
+
+    background:rgba(216,169,40,.15);
+
+
+}
+
+
+
+
+
+
+
+/* ==========================================
+   EMPLOYEE LIST TABLE
+========================================== */
+
+
+
+.employee-list-panel{
+
+
+    width:100%;
+
+
+    background:var(--surface);
+
+
+    border:1px solid var(--border);
+
+
+    border-radius:14px;
+
+
+    box-shadow:var(--shadow);
+
+
+    overflow:hidden;
+
+
+}
+
+
+
+.timesheet-employee-table{
+
+
+    width:100%;
+
+
+    border-collapse:collapse;
+
+
+}
+
+
+
+.timesheet-employee-table th{
+
+
+    background:var(--ram-red);
+
+
+    color:white;
+
+
+    padding:12px;
+
+
+    font-size:12px;
+
+
+    font-weight:900;
+
+
+    text-align:left;
+
+
+}
+
+
+
+.timesheet-employee-table td{
+
+
+    padding:12px;
+
+
+    border-bottom:1px solid var(--border);
+
+
+    font-size:13px;
+
+
+    color:var(--text);
+
+
+}
+
+
+
+
+.employee-row{
+
+
+    cursor:pointer;
+
+
+    transition:.2s;
+
+
+}
+
+
+
+
+.employee-row:hover td{
+
+
+    background:rgba(216,169,40,.10);
+
+
+}
+
+
+
+
+.employee-row.active td{
+
+
+    background:rgba(216,169,40,.18);
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================
+   EMPLOYEE TIMESHEET SECTION
+========================================== */
+
+
+
+.employee-timesheet-container{
+
+
+    width:100%;
+
+
+    margin-top:20px;
+
+
+    background:var(--surface);
+
+
+    border:1px solid var(--border);
+
+
+    border-radius:14px;
+
+
+    box-shadow:var(--shadow);
+
+
+    overflow:hidden;
+
+
+    animation:timesheetShow .25s ease;
+
+
+}
+
+
+
+
+
+@keyframes timesheetShow{
+
+
+from{
+
+
+    opacity:0;
+
+    transform:translateY(10px);
+
+
+}
+
+
+to{
+
+
+    opacity:1;
+
+    transform:translateY(0);
+
+
+}
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================
+   EMPLOYEE PROFILE PYRAMID
+========================================== */
+
+
+.employee-timesheet-header{
+
+
+    width:100%;
+
+
+    padding:18px 10px;
+
+
+    display:flex;
+
+
+    flex-direction:column;
+
+
+    align-items:center;
+
+
+    justify-content:center;
+
+
+    text-align:center;
+
+
+    border-bottom:1px solid var(--border);
+
+
+}
+
+
+
+
+
+
+.employee-timesheet-header h2{
+
+
+    margin:0 0 12px;
+
+
+    font-size:22px;
+
+
+    font-weight:900;
+
+
+    color:var(--ram-dark-red);
+
+
+}
+
+
+
+
+
+
+.employee-timesheet-profile{
+
+
+    display:flex;
+
+
+    flex-direction:column;
+
+
+    align-items:center;
+
+
+    gap:4px;
+
+
+}
+
+
+
+
+
+.employee-timesheet-profile span{
+
+
+    display:block;
+
+
+    padding:4px;
+
+
+    background:none;
+
+
+    border:none;
+
+
+    font-size:12px;
+
+
+    font-weight:700;
+
+
+    color:var(--text);
+
+
+}
+
+
+
+
+
+
+/* PYRAMID EFFECT */
+
+
+#timesheetEmployeeID{
+
+
+    width:160px;
+
+
+}
+
+
+
+#timesheetEmployeePosition{
+
+
+    width:220px;
+
+
+}
+
+
+
+#timesheetEmployeeBranch{
+
+
+    width:280px;
+
+
+}
+
+
+
+
+
+
+
+
+/* ==========================================
+   EXCEL STYLE TABLE
+========================================== */
+
+
+.employee-timesheet-table-wrapper{
+
+
+    width:100%;
+
+
+    padding:10px;
+
+
+    overflow:hidden;
+
+
+}
+
+
+
+
+.employee-timesheet-table{
+
+
+    width:100%;
+
+
+    border-collapse:collapse;
+
+
+    table-layout:fixed;
+
+
+    font-family:"Segoe UI",Arial,sans-serif;
+
+
+}
+
+
+
+
+
+
+.employee-timesheet-table th{
+
+
+    background:#217346;
+
+
+    color:white;
+
+
+    padding:8px 5px;
+
+
+    border:1px solid #17552f;
+
+
+    text-align:center;
+
+
+    font-size:11px;
+
+
+    font-weight:900;
+
+
+    white-space:nowrap;
+
+
+}
+
+
+
+
+
+
+.employee-timesheet-table td{
+
+
+    padding:7px 5px;
+
+
+    border:1px solid #d5d5d5;
+
+
+    text-align:center;
+
+
+    font-size:11px;
+
+
+    font-weight:600;
+
+
+    white-space:nowrap;
+
+
+    overflow:hidden;
+
+
+    text-overflow:ellipsis;
+
+
+}
+
+
+
+
+
+
+.employee-timesheet-table tbody tr:nth-child(even) td{
+
+
+    background:#f7faf7;
+
+
+}
+
+
+
+
+
+.employee-timesheet-table tbody tr:hover td{
+
+
+    background:#fff4cc;
+
+
+}
+
+
+
+
+
+
+
+
+/* ==========================================
+   ATTENDANCE CLICK SENSOR
+========================================== */
+
+
+.attendance-clickable{
+
+
+    cursor:pointer;
+
+
+    transition:.15s ease;
+
+
+}
+
+
+
+
+.attendance-clickable:hover{
+
+
+    background:#ffeeb0 !important;
+
+
+}
+
+
+
+
+
+
+
+
+/* ==========================================
+   STATUS
+========================================== */
+
+
+.status{
+
+
+    padding:4px 10px;
+
+
+    border-radius:20px;
+
+
+    font-size:11px;
+
+
+    font-weight:800;
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+
+@media(max-width:900px){
+
+
+.timesheet-page .page-heading{
+
+
+    flex-direction:column;
+
+
+    align-items:flex-start;
+
+
+}
+
+
+
+
+.employee-timesheet-table{
+
+
+    min-width:900px;
+
+
+}
+
+
+
+#timesheetEmployeeBranch{
+
+
+    width:90%;
+
+
+}
+
+
+}
+
+/*==================================================
+ WORKFORCE ANALYTICS FIXED STYLE
+==================================================*/
+
+
+.workforce-analytics-container{
+
+    width:100%;
+
+    background:var(--surface);
+
+    border:1px solid var(--border);
+
+    border-radius:20px;
+
+    padding:25px;
+
+    box-shadow:var(--shadow);
+
+}
+
+
+
+/* AI HEADER */
+
+.workforce-ai-header{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+}
+
+
+
+.workforce-ai-icon{
+
+    width:55px;
+
+    height:55px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:15px;
+
+    background:rgba(216,169,40,.15);
+
+    color:var(--ram-gold);
+
+    font-size:24px;
+
+}
+
+
+
+.workforce-ai-header h2{
+
+    margin:0;
+
+    font-size:22px;
+
+    font-weight:900;
+
+    color:var(--text);
+
+}
+
+
+
+.workforce-ai-header p{
+
+    margin:3px 0;
+
+    color:var(--muted);
+
+}
+
+
+
+
+.workforce-divider{
+
+    height:1px;
+
+    background:var(--border);
+
+    margin:22px 0;
+
+}
+
+
+
+
+
+
+/*==================================================
+ KPI
+==================================================*/
+
+
+.workforce-kpi-grid{
+
+    display:grid;
+
+    grid-template-columns:
+
+    repeat(6,1fr);
+
+    gap:14px;
+
+    margin-bottom:25px;
+
+}
+
+
+
+.workforce-card{
+
+
+    background:var(--background);
+
+    border:1px solid var(--border);
+
+    border-radius:15px;
+
+    padding:18px;
+
+    min-height:110px;
+
+    transition:.3s ease;
+
+}
+
+
+
+.workforce-card:hover{
+
+    transform:translateY(-3px);
+
+    border-color:var(--ram-gold);
+
+}
+
+
+
+.workforce-card h4{
+
+
+    margin:0 0 10px;
+
+    font-size:12px;
+
+    color:var(--muted);
+
+    font-weight:800;
+
+}
+
+
+
+.workforce-card h2{
+
+
+    margin:0;
+
+    font-size:28px;
+
+    color:var(--text);
+
+    font-weight:950;
+
+}
+
+
+
+
+
+
+
+
+/*==================================================
+ CHART GRID
+==================================================*/
+
+
+.workforce-chart-grid{
+
+
+    display:grid;
+
+
+    grid-template-columns:
+
+
+    repeat(2,1fr);
+
+
+    gap:20px;
+
+
+}
+
+
+
+
+
+.workforce-chart-card{
+
+
+    background:var(--background);
+
+
+    border:1px solid var(--border);
+
+
+    border-radius:18px;
+
+
+    padding:20px;
+
+
+    min-height:470px;
+
+
+}
+
+
+
+
+
+
+.analytics-title h3{
+
+
+    margin:0 0 15px;
+
+
+    font-size:17px;
+
+
+    font-weight:900;
+
+
+    color:var(--text);
+
+
+}
+
+
+
+
+
+
+
+/*==================================================
+ CHART SIZE FIX
+==================================================*/
+
+
+.chart-area{
+
+
+    height:260px;
+
+
+    width:100%;
+
+
+}
+
+
+
+.chart-area canvas{
+
+
+    max-height:260px!important;
+
+
+}
+
+
+
+
+
+
+/*==================================================
+ PIE FIX
+==================================================*/
+
+
+.pie-dashboard{
+
+
+    display:grid;
+
+
+    grid-template-columns:
+
+
+    55% 45%;
+
+
+    align-items:center;
+
+
+    height:260px;
+
+
+}
+
+
+
+.pie-area{
+
+
+    height:240px;
+
+
+}
+
+
+
+.pie-area canvas{
+
+
+    max-height:240px!important;
+
+
+}
+
+
+
+
+.status-summary{
+
+
+    padding:15px;
+
+
+    border-radius:14px;
+
+
+    background:var(--surface);
+
+
+    border:1px solid var(--border);
+
+
+}
+
+
+
+
+
+
+
+/*==================================================
+ AI INSIGHT BOX
+==================================================*/
+
+
+.analytics-summary-box{
+
+
+    margin-top:15px;
+
+
+    padding:14px;
+
+
+    border-radius:12px;
+
+
+    background:rgba(216,169,40,.10);
+
+
+    border-left:4px solid var(--ram-gold);
+
+
+    display:flex;
+
+
+    gap:12px;
+
+
+    align-items:center;
+
+
+}
+
+
+
+.summary-icon{
+
+
+    width:40px;
+
+
+    height:40px;
+
+
+    display:flex;
+
+
+    justify-content:center;
+
+
+    align-items:center;
+
+
+    border-radius:12px;
+
+
+    background:rgba(216,169,40,.18);
+
+
+    color:var(--ram-gold);
+
+
+}
+
+
+
+
+.analytics-summary-box h4{
+
+
+    margin:0;
+
+
+    font-size:14px;
+
+
+    color:var(--text);
+
+
+}
+
+
+
+.analytics-summary-box p{
+
+
+    margin:3px 0;
+
+
+    font-size:13px;
+
+
+    color:var(--muted);
+
+
+}
+
+
+
+
+
+
+
+/*==================================================
+ BRANCH FULL WIDTH
+==================================================*/
+
+
+.workforce-chart-card:nth-child(3){
+
+
+    grid-column:1 / -1;
+
+
+}
+
+
+
+
+
+
+
+/*==================================================
+ RESPONSIVE
+==================================================*/
+
+
+@media(max-width:1300px){
+
+
+.workforce-kpi-grid{
+
+grid-template-columns:
+repeat(3,1fr);
+
+}
+
+
+}
+
+
+
+@media(max-width:900px){
+
+
+.workforce-chart-grid{
+
+grid-template-columns:1fr;
+
+}
+
+
+
+.workforce-chart-card:nth-child(3){
+
+grid-column:auto;
+
+}
+
+
+
+}
+
+
+
+@media(max-width:600px){
+
+
+.workforce-kpi-grid{
+
+grid-template-columns:1fr;
+
+}
+
+
+}
