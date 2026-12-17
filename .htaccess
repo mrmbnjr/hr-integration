@@ -1,0 +1,23 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:[0-9]+)?$ [NC]
+    RewriteRule ^api/v1(?:/|$) - [F,L,NC]
+
+    RewriteRule ^api/v1/?$ api/v1/index.php?route= [QSA,L,NC]
+    RewriteRule ^api/v1/index\.php(?:/.*)?$ - [L,NC]
+    RewriteRule ^api/v1/(?!index\.php$)(.*)$ api/v1/index.php?route=$1 [QSA,L,NC]
+
+    RewriteRule ^(?:\.git|config|database|tools|vendor)(?:/|$) - [F,L,NC]
+    RewriteRule (^|/)\.env(?:\..*)?$ - [F,L,NC]
+</IfModule>
+
+<IfModule mod_authz_core.c>
+    <FilesMatch "(?i)(^\.env(?:\..*)?$|\.sql$|\.log$|\.ini$|\.bak$)">
+        Require all denied
+    </FilesMatch>
+</IfModule>

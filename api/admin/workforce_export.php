@@ -43,6 +43,7 @@ require_once __DIR__ . "/../../vendor/autoload.php";
 
 
 require_once __DIR__ . "/../../config/database.php";
+require_once __DIR__ . "/../../config/environment.php";
 
 
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
@@ -104,19 +105,30 @@ GET WORKFORCE DATA
 */
 
 
-$apiURL =
+$baseUrl = rtrim((string) wms_env('WMS_BASE_URL', ''), '/');
+if ($baseUrl === '') {
+    http_response_code(500);
+    exit("WMS_BASE_URL is not configured.");
+}
 
-"http://localhost/RAM-YUM-WMS/api/admin/workforce.php"
-.
-"?action=all"
-.
-"&start="
-.
-urlencode($start)
-.
-"&end="
-.
-urlencode($end);
+$baseParts = parse_url($baseUrl);
+$baseHost = strtolower((string) ($baseParts['host'] ?? ''));
+$baseScheme = strtolower((string) ($baseParts['scheme'] ?? ''));
+$localHost = in_array($baseHost, ['localhost', '127.0.0.1', '::1'], true);
+if (
+    !isset($baseParts['host'])
+    || !in_array($baseScheme, ['http', 'https'], true)
+    || (!$localHost && $baseScheme !== 'https')
+) {
+    http_response_code(500);
+    exit("WMS_BASE_URL must use HTTPS except for localhost.");
+}
+
+$apiURL = $baseUrl . "/api/admin/workforce.php?" . http_build_query([
+    "action" => "all",
+    "start" => $start,
+    "end" => $end,
+]);
 
 
 
@@ -139,6 +151,10 @@ curl_setopt(
     CURLOPT_RETURNTRANSFER,
     true
 );
+
+curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 5);
+curl_setopt($ch, CURLOPT_TIMEOUT, 30);
+curl_setopt($ch, CURLOPT_FOLLOWLOCATION, false);
 
 
 
@@ -167,9 +183,9 @@ if(
     curl_errno($ch)
 ){
 
-    exit(
-        curl_error($ch)
-    );
+    error_log("Workforce report request failed: " . curl_error($ch));
+    http_response_code(502);
+    exit("Could not retrieve workforce report data.");
 
 }
 
@@ -196,10 +212,8 @@ if(
     $result['success'] !== true
 ){
 
-    echo "<pre>";
-    print_r($response);
-    echo "</pre>";
-
+    http_response_code(502);
+    echo "The workforce report service returned an invalid response.";
     exit;
 
 }

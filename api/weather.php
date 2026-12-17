@@ -1,119 +1,78 @@
 <?php
 
-header("Content-Type: application/json");
+session_start();
+require_once __DIR__ . '/../config/environment.php';
 
+header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: no-store');
 
-$API_KEY = "8396c0ee6cc04df7894130146261309";
+if (($_SESSION['authenticated'] ?? false) !== true) {
+    http_response_code(401);
+    echo json_encode(['error' => 'Authentication required']);
+    exit;
+}
 
+$apiKey = wms_env('WEATHER_API_KEY', '');
+if ($apiKey === '') {
+    http_response_code(503);
+    echo json_encode(['error' => 'Weather service is not configured']);
+    exit;
+}
 
 $lat = $_GET['lat'] ?? null;
 $lon = $_GET['lon'] ?? null;
 $location = $_GET['location'] ?? null;
 
-
-
-if($location){
-
-$query = urlencode($location);
-
-
+if (is_string($location) && trim($location) !== '' && strlen($location) <= 120) {
+    $query = trim($location);
+} elseif (
+    is_string($lat)
+    && is_string($lon)
+    && is_numeric($lat)
+    && is_numeric($lon)
+    && (float) $lat >= -90
+    && (float) $lat <= 90
+    && (float) $lon >= -180
+    && (float) $lon <= 180
+) {
+    $query = $lat . ',' . $lon;
+} else {
+    http_response_code(400);
+    echo json_encode(['error' => 'A valid location or coordinate pair is required']);
+    exit;
 }
-elseif($lat && $lon){
 
-$query = $lat.",".$lon;
+$url = 'https://api.weatherapi.com/v1/forecast.json?'
+    . http_build_query([
+        'key' => $apiKey,
+        'q' => $query,
+        'days' => 7,
+        'aqi' => 'no',
+        'alerts' => 'yes',
+    ]);
 
-
-}
-else{
-
-
-echo json_encode([
-
-"error"=>"Missing location"
-
+$curl = curl_init($url);
+curl_setopt_array($curl, [
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_TIMEOUT => 10,
+    CURLOPT_CONNECTTIMEOUT => 5,
 ]);
-
-
-exit;
-
-
-}
-
-$url =
-"https://api.weatherapi.com/v1/forecast.json?key="
-.$API_KEY.
-"&q="
-.$query.
-"&days=7&aqi=no&alerts=yes";
-
-
-$curl = curl_init();
-
-
-curl_setopt_array($curl,[
-
-CURLOPT_URL=>$url,
-
-CURLOPT_RETURNTRANSFER=>true,
-
-CURLOPT_TIMEOUT=>10
-
-]);
-
-
 
 $result = curl_exec($curl);
-
-
-if($result === false){
-
-echo json_encode([
-    "error"=>"Curl failed",
-    "message"=>curl_error($curl)
-]);
-
-exit;
-
+$httpCode = (int) curl_getinfo($curl, CURLINFO_HTTP_CODE);
+if ($result === false) {
+    error_log('Weather API request failed: ' . curl_error($curl));
+    curl_close($curl);
+    http_response_code(502);
+    echo json_encode(['error' => 'Weather service request failed']);
+    exit;
 }
-
-
-
-$httpCode =
-curl_getinfo(
-$curl,
-CURLINFO_HTTP_CODE
-);
-
-
-
 curl_close($curl);
 
-
-
-
-
-if($httpCode != 200){
-
-
-echo json_encode([
-
-"error"=>"Weather API failed",
-
-"status"=>$httpCode,
-
-"message"=>$result
-
-]);
-
-
-exit;
-
+if ($httpCode !== 200) {
+    http_response_code(502);
+    echo json_encode(['error' => 'Weather service returned an error']);
+    exit;
 }
 
-
-
-
 echo $result;
-
-
-?>

@@ -2,15 +2,24 @@
 
 session_start();
 
-header("Content-Type: application/json");
+header("Content-Type: application/json; charset=utf-8");
 
-require_once "../../config/database.php";
+if (
+    ($_SESSION['authenticated'] ?? false) !== true
+    || strtolower((string) ($_SESSION['role'] ?? '')) !== 'employee'
+    || empty($_SESSION['employee_id'])
+) {
+    http_response_code(401);
+    echo json_encode([
+        "success" => false,
+        "message" => "Authentication required."
+    ]);
+    exit;
+}
 
+$employee_id = (string) $_SESSION['employee_id'];
 
-
-
-
-$employee_id = $_SESSION['employee_id'] ?? "EMP001";
+require_once __DIR__ . "/../../config/database.php";
 
 
 

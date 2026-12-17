@@ -2,6 +2,7 @@
 
 session_start();
 
+require_once __DIR__ . '/config/environment.php';
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/vendor/autoload.php';
 
@@ -31,10 +32,8 @@ function sendOTPEmail($email, $otp)
         $mail->Host = 'smtp.gmail.com';
         $mail->SMTPAuth = true;
 
-        $mail->Username = 'ramyumstore@gmail.com';
-
-        $mail->Password = 'hxhn mlkc qrql gyqe';
-
+        $mail->Username = wms_env('MAIL_USERNAME', '');
+        $mail->Password = wms_env('MAIL_PASSWORD', '');
         $mail->SMTPSecure =
             PHPMailer::ENCRYPTION_STARTTLS;
 
